@@ -27,8 +27,8 @@ export function createEmptyDmn(): string {
              xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
              xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
              id="${definitionsId}"
-             namespace="https://anyilanxin.com/schema/1.0/dmn"
-             xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0"
+             namespace="http://anyilanxin.com/orcheng/schema/dmn"
+             xmlns:modeler="http://anyilanxin.com/orcheng/schema/modeler/1.0"
              exporter="Orcheng Modeler" exporterVersion="${__APP_VERSION__}"
              modeler:executionPlatform="Orcheng Cloud"
              modeler:executionPlatformVersion="${__APP_VERSION__}">

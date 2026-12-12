@@ -1,11 +1,11 @@
 ---
 name: commit-standards
-description: kunpeng-modeler 仓库的提交与推送规范：提交前构建验证门禁（pnpm build，涉桌面端另跑 tauri 构建）、commit message 规范（type(scope) 前缀 + 中文摘要 + 分条正文、无 AI 署名）、先审核再提交、多主题拆分。改动准备提交、写 commit message、决定是否 push 时使用。
+description: orcheng-modeler 仓库的提交与推送规范：提交前构建验证门禁（pnpm build，涉桌面端另跑 tauri 构建）、commit message 规范（type(scope) 前缀 + 中文摘要 + 分条正文、无 AI 署名）、先审核再提交、多主题拆分。改动准备提交、写 commit message、决定是否 push 时使用。
 ---
 
 # 提交规范（构建门禁 + git commit / push）
 
-改动完成到 git 提交的公共规范（自 kunpeng 系仓库适配引入，适配点：本仓为 Vite + Tauri 单应用，无独立 lint/typecheck 脚本，门禁用构建验证；消息格式沿用本仓既有 `type(scope): 中文摘要` 风格）。
+改动完成到 git 提交的公共规范（自 orcheng 系仓库适配引入，适配点：本仓为 Vite + Tauri 单应用，无独立 lint/typecheck 脚本，门禁用构建验证；消息格式沿用本仓既有 `type(scope): 中文摘要` 风格）。
 
 ## 何时用
 
@@ -22,7 +22,7 @@ pnpm build        # 前端构建验证（vite build）
 ```
 
 - 涉 `src-tauri/`（Rust / 桌面打包配置）的改动，另跑对应的 `pnpm build:dmg` / `build:exe` 验证后再提交；
-- 依赖升级类改动（`@kunpeng-js/*` 等）以构建 + 页面冒烟为准；
+- 依赖升级类改动（`@orcheng/*` 等）以构建 + 页面冒烟为准；
 - 纯文档 / README 改动可豁免门禁。
 
 ## 提交流程（按顺序）
@@ -40,7 +40,7 @@ pnpm build        # 前端构建验证（vite build）
 - **不带任何 AI 署名尾行**（`Co-Authored-By: …` 等）。
 
 ```text
-fix(bpm): 升级 @kunpeng-js/bpmn-js 修复主题切换画布销毁
+fix(bpm): 升级 @orcheng/bpmn-js 修复主题切换画布销毁
 
 - 依赖升至 2026.10.5，根因是主题切换时包装层销毁画布容器
 - 回归：亮暗切换、导入导出、暗色令牌覆盖

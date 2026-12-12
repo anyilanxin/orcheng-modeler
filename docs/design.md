@@ -1,4 +1,4 @@
-# Kunpeng Modeler — 桌面建模工具设计稿
+# Orcheng Modeler — 桌面建模工具设计稿
 
 > 版本：2026.0.0 · 更新日期：2026-07-29
 
@@ -22,7 +22,7 @@
 
 ## 1. 产品定位
 
-**Kunpeng Modeler** 是一款基于 Tauri 2 的离线桌面端 BPMN/DMN 建模工具。
+**Orcheng Modeler** 是一款基于 Tauri 2 的离线桌面端 BPMN/DMN 建模工具。
 
 | 维度     | 说明                                                     |
 | -------- | -------------------------------------------------------- |
@@ -116,7 +116,7 @@ font-family:
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  应用标题栏 (38px)                                             │
-│  📊 Kunpeng Modeler │ [审批流程.bpmn●✕][贷款审批.dmn ✕][＋]  │
+│  📊 Orcheng Modeler │ [审批流程.bpmn●✕][贷款审批.dmn ✕][＋]  │
 │                                            🌓  ⚖(属性面板开关) │
 ├──────────────────────────────────────────────────────────────┤
 │        │                                          │           │
@@ -160,7 +160,7 @@ font-family:
 ```
                     📊 (80px Logo, teal 渐变 + 阴影)
 
-                 Kunpeng Modeler (38px 渐变文字)
+                 Orcheng Modeler (38px 渐变文字)
             一站式 BPMN / DMN 建模工作台 · 离线桌面端
 
     ┌─────────────────────────────────────────────────┐
@@ -182,7 +182,7 @@ font-family:
 
 **标题栏**
 
-- 左：`📊 Kunpeng Modeler` 品牌
+- 左：`📊 Orcheng Modeler` 品牌
 - 中：文档标签页（多标签，激活态底部 teal 强调线，未保存显示橙色圆点）
 - 右：`🌓` 主题切换 + `⚖` 属性面板开关
 
@@ -290,12 +290,12 @@ font-family:
 
 ```json
 {
-  "productName": "Kunpeng Modeler",
-  "identifier": "com.anyilanxin.kunpeng",
+  "productName": "Orcheng Modeler",
+  "identifier": "com.anyilanxin.orcheng",
   "app": {
     "windows": [
       {
-        "title": "Kunpeng Modeler",
+        "title": "Orcheng Modeler",
         "width": 1440,
         "height": 810,
         "minWidth": 800,
@@ -312,7 +312,7 @@ font-family:
 ### 5.3 项目结构
 
 ```
-dists/kunpeng-modeler/
+dists/orcheng-modeler/
 ├── docs/
 │   ├── prototype.html      # 交互原型（纯 HTML 预览）
 │   └── design.md           # 本设计稿
@@ -349,15 +349,15 @@ dists/kunpeng-modeler/
 
 ### 5.5 Monorepo 关键依赖
 
-建模器不直接 import `@kunpeng/bpmn-design` 预构建包（Rolldown transform 3.7MB dist 有变量冲突问题），而是**参照源码逻辑自行组装**。
+建模器不直接 import `@orcheng/bpmn-design` 预构建包（Rolldown transform 3.7MB dist 有变量冲突问题），而是**参照源码逻辑自行组装**。
 
 | 包名                                | 用途                             |
 | ----------------------------------- | -------------------------------- |
-| `@kunpeng/bpmn-design`              | BPMN 设计器源码参考              |
-| `@kunpeng/dmn-design`               | DMN 设计器源码参考               |
+| `@orcheng/bpmn-design`              | BPMN 设计器源码参考              |
+| `@orcheng/dmn-design`               | DMN 设计器源码参考               |
 | `@kunpeng-js/bpmn-js-properties-panel` | BPMN 属性面板模块                |
 | `@kunpeng-js/dmn-js-properties-panel`  | DMN 属性面板模块                 |
-| `@kunpeng-js/bpmn-moddle`              | BPMN 扩展模型定义 (kunpeng.json) |
+| `@kunpeng-js/bpmn-moddle`              | BPMN 扩展模型定义 (orcheng.json) |
 | `@kunpeng-js/dmn-moddle`               | DMN 扩展模型定义                 |
 | `@kunpeng-js/dmn-js`                   | DMN Modeler 核心                 |
 | `@kunpeng-js/properties-panel`         | 通用属性面板 UI                  |
@@ -369,7 +369,7 @@ dists/kunpeng-modeler/
 
 ## 6. BPMN/DMN 建模器组装
 
-> ⚠️ 关键原则：**参照 `@kunpeng/bpmn-design` / `@kunpeng/dmn-design` 源码逻辑，在 modeler 中自行组装 Modeler 实例**，不直接引用预构建 dist 包。
+> ⚠️ 关键原则：**参照 `@orcheng/bpmn-design` / `@orcheng/dmn-design` 源码逻辑，在 modeler 中自行组装 Modeler 实例**，不直接引用预构建 dist 包。
 
 ### 6.1 BPMN Modeler 初始化
 
@@ -381,24 +381,24 @@ import { CreateAppendAnythingModule } from 'bpmn-js-create-append-anything';
 import AddExporterModule from '@bpmn-io/add-exporter';
 import LintModule from 'bpmn-js-bpmnlint';
 import BpmnColorPickerModule from 'bpmn-js-color-picker/colors';
-import KunpengBehaviorModule from '@kunpeng-js/bpmn-js-behaviors';
+import OrchengBehaviorModule from '@kunpeng-js/bpmn-js-behaviors';
 import {
   BpmnPropertiesPanelModule,
   BpmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule,
+  OrchengPropertiesProviderModule,
 } from '@kunpeng-js/bpmn-js-properties-panel';
-import KunpengBpmnModdle from '@kunpeng-js/bpmn-moddle/resources/kunpeng.json';
+import OrchengBpmnModdle from '@kunpeng-js/bpmn-moddle/resources/orcheng.json';
 
 const additionalModules = [
   gridModule, // 网格背景
   CreateAppendAnythingModule, // 追加任意元素
   AddExporterModule, // 导出器
-  KunpengBehaviorModule, // 鲲鹏行为规则
+  OrchengBehaviorModule, // 鲲鹏行为规则
   LintModule, // 校验
   BpmnColorPickerModule, // 颜色选择器
   BpmnPropertiesPanelModule, // 属性面板容器
   BpmnPropertiesProviderModule, // 属性面板默认分组
-  KunpengPropertiesProviderModule, // 鲲鹏自定义属性分组
+  OrchengPropertiesProviderModule, // 鲲鹏自定义属性分组
   MinimapModule, // 小地图
   CustomTranslateModule, // i18n
 ];
@@ -410,7 +410,7 @@ const modeler = new BpmnModeler({
   },
   additionalModules,
   moddleExtensions: {
-    camunda: KunpengBpmnModdle,
+    camunda: OrchengBpmnModdle,
   },
   linting: { bpmnlint: bpmnlintConfig },
 });
@@ -427,14 +427,14 @@ import gridModule from 'diagram-js-grid';
 import {
   DmnPropertiesPanelModule,
   DmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule,
+  OrchengPropertiesProviderModule,
 } from '@kunpeng-js/dmn-js-properties-panel';
-import CamundaModdleDescriptor from '@kunpeng-js/dmn-moddle/resources/kunpeng.json';
+import CamundaModdleDescriptor from '@kunpeng-js/dmn-moddle/resources/orcheng.json';
 
 const additionalModules = [
   DmnPropertiesPanelModule,
   DmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule,
+  OrchengPropertiesProviderModule,
   AddExporterModule,
   DrdLinting, // DRD 校验
   OverviewModule, // 概览
@@ -693,7 +693,7 @@ DRD 图 → 双击决策节点
 
 ### Phase 6：扩展功能（按需）
 
-- [ ] 元素模板管理（`@kunpeng/bpmn-template-designer`）
+- [ ] 元素模板管理（`@orcheng/bpmn-template-designer`）
 - [ ] 流程模拟运行（`bpmn-js-token-simulation`）
 - [ ] XML 视图编辑器（CodeMirror / Monaco）
 - [ ] 命令面板（⌘K）

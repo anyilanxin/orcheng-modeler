@@ -4,13 +4,13 @@
 
 ## 这个仓库是什么
 
-Kunpeng Modeler：鲲鹏 BPMN 2.0 / DMN 1.6 桌面建模应用（**Tauri 2.0 + React 19 + Vite** 单应用；UI 为 Ant Design 6（`@ant-design/icons` v6 配套），状态 zustand，路由 react-router-dom（HashRouter），国际化 react-i18next——2026-12-01 由 Vue 3 + Naive UI + Pinia + UnoCSS 整体迁移而来，工程模式参考 kunpeng-engine `gateway-webapp`；macOS dmg / Windows NSIS 双平台分发，productName `Kunpeng Modeler`）。
+Orcheng Modeler：鲲鹏 BPMN 2.0 / DMN 1.6 桌面建模应用（**Tauri 2.0 + React 19 + Vite** 单应用；UI 为 Ant Design 6（`@ant-design/icons` v6 配套），状态 zustand，路由 react-router-dom（HashRouter），国际化 react-i18next——2026-12-01 由 Vue 3 + Naive UI + Pinia + UnoCSS 整体迁移而来，工程模式参考 kunpeng-engine `gateway-webapp`；macOS dmg / Windows NSIS 双平台分发，productName `Orcheng Modeler`）。
 
-- **本仓只做宿主层**：建模器内核全部来自 npm 已发布包 `@kunpeng-io/*`（bpmn-js / dmn-js / properties-panel / linting / behaviors / toolbar / bpm-i18n 等，2026.11.x），内核开发在兄弟仓库 `kunpeng-bpm`（turbo + pnpm monorepo）——画布行为、渲染、建模 API、规范语义类问题去内核仓修复、发版，再回本仓升级依赖，不在本仓改内核。
+- **本仓只做宿主层**：建模器内核全部来自 npm 已发布包 `@orcheng/*`（bpmn-js / dmn-js / properties-panel / linting / behaviors / toolbar / bpm-i18n 等，2026.11.x），内核开发在兄弟仓库 `kunpeng-bpm`（turbo + pnpm monorepo）——画布行为、渲染、建模 API、规范语义类问题去内核仓修复、发版，再回本仓升级依赖，不在本仓改内核。
 - 关键代码：`src/components/BpmnModeler.tsx` / `DmnModeler.tsx`（两线建模器宿主组件：内核 attach/detach、属性面板拖拽、XML 视图切换）/ `CodeEditor.tsx`（CodeMirror 6）、`src/components/modeler/`（问题面板 / 状态栏 / 标题栏 / 版本弹层）、`src/views/`（HomeView / DesignerView）、`src/layouts/ModelerLayout.tsx`（外壳 + OS 文件打开恢复）、`src/stores/`（zustand：tabs / theme / panelLayout / lintIssues）、`src/i18n/`（react-i18next + 三语词典）、`src/theme/`（AntD 明暗 token）、`src/styles/`（ui.css chrome / modeler.css 宿主容器 / modeler-dark.css 内核暗色覆盖）、`src/services/modelFile.ts`（文件打开保存，走 Tauri fs/dialog）、`src-tauri/`（Rust 薄壳，仅 main.rs / lib.rs，加打包配置）。
 - 版本唯一来源：根 `package.json` 的 `version`（编译期注入 `__APP_VERSION__`，`tauri.conf.json` 引用 `../package.json`）。
 - **开源协议（2026-11-27 起）**：本仓整体 **Apache-2.0**——根 `LICENSE` 全文 + `NOTICE` 署名 + 源码协议头（格式对齐 kunpeng-engine，版权行 `Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)`）。**新建源码文件（ts/tsx/css/rs/sh/nsi/html/xml/plist）必须带同款协议头**；不加头的范围：自动生成文件（图标等）、JSON、锁文件、docs/。头样例与完整排除清单见 [docs/2026-11-27-apache-license.md](docs/2026-11-27-apache-license.md)。
-- 仓库：github.com/anyilanxin/kunpeng-modeler；三平台打包指南见 [docs/build-guide.md](docs/build-guide.md)（其 `cd dists/kunpeng-modeler` 是 monorepo 时代旧路径，本仓直接在根目录执行）。
+- 仓库：github.com/anyilanxin/orcheng-modeler；三平台打包指南见 [docs/build-guide.md](docs/build-guide.md)（其 `cd dists/orcheng-modeler` 是 monorepo 时代旧路径，本仓直接在根目录执行）。
 
 ## 恢复开发现场（每次新会话的固定动作）
 
@@ -25,7 +25,7 @@ Kunpeng Modeler：鲲鹏 BPMN 2.0 / DMN 1.6 桌面建模应用（**Tauri 2.0 + R
 | **任何开发/需求更改**（功能/缺陷/重构/行为变更，开工第一步） | [dev-workflow](.agents/skills/dev-workflow/SKILL.md)（八步闭环 + 评审门，硬性流程总闸，先于一切开发类技能；含宿主层/内核归属判定） |
 | 改动收尾提交 / 编写 commit message / 决定是否 push | [commit-standards](.agents/skills/commit-standards/SKILL.md)（本地技能：门禁 `pnpm build`，涉桌面端另跑 tauri 打包） |
 | 建模器内核开发 / 调试 / bug 修复 | [bpmn-js](../kunpeng-bpm/.agents/skills/bpmn-js/SKILL.md) / [dmn-js](../kunpeng-bpm/.agents/skills/dmn-js/SKILL.md)（内核仓技能，切到 `../kunpeng-bpm` 工作） |
-| `@kunpeng-io/*` 版本升级、跨仓契约同步、npm 发版协调 | [iteration](../kunpeng-bpm/.agents/skills/iteration/SKILL.md)（内核仓技能） |
+| `@orcheng/*` 版本升级、跨仓契约同步、npm 发版协调 | [iteration](../kunpeng-bpm/.agents/skills/iteration/SKILL.md)（内核仓技能） |
 | BPMN / DMN 规范语义与结构争议仲裁 | [bpm](../kunpeng-bpm/.agents/skills/bpm/SKILL.md) / [dmn](../kunpeng-bpm/.agents/skills/dmn/SKILL.md)（内核仓技能） |
 | 功能规划、需求澄清、里程碑与验收裁决 | [prd](../kunpeng-bpm/.agents/skills/prd/SKILL.md)（内核仓技能） |
 | 桌面端打包（dmg / exe 交叉编译） | [docs/build-guide.md](docs/build-guide.md) |
@@ -39,7 +39,7 @@ Kunpeng Modeler：鲲鹏 BPMN 2.0 / DMN 1.6 桌面建模应用（**Tauri 2.0 + R
 1. 动手前先判问题归属：宿主层（布局 / 面板 / 文件 IO / 主题 / 标签页 / 打包）在本仓修；内核行为问题去内核仓修（见技能路由）；
 2. 只用文件编辑工具改源码（Mimosa 拦截 sed 等命令直写）；
 3. 标准开发循环 `pnpm tauri dev`（内部起 vite @ localhost:1420）；纯前端可 `pnpm dev`，但 Tauri API（fs / dialog 等）仅桌面端可用；
-4. **实测通过再收尾**，不接受"应该没问题"：UI 改动亮 / 暗双主题都要看（chrome 颜色引用 `--app-*`——AntD 令牌经 `CssVarsBridge` 派生；内核画布暗色走 `html.dark` 下的 `--bio-*` 语义令牌覆盖）；`@kunpeng-io/*` 依赖升级要冒烟导入导出、主题切换、lint 面板；
+4. **实测通过再收尾**，不接受"应该没问题"：UI 改动亮 / 暗双主题都要看（chrome 颜色引用 `--app-*`——AntD 令牌经 `CssVarsBridge` 派生；内核画布暗色走 `html.dark` 下的 `--bio-*` 语义令牌覆盖）；`@orcheng/*` 依赖升级要冒烟导入导出、主题切换、lint 面板；
 5. 按 [commit-standards](.agents/skills/commit-standards/SKILL.md) 收尾提交：门禁 `pnpm build` 通过；涉 `src-tauri/` 另跑对应 `build:dmg` / `build:exe` 验证；按路径暂存，多主题拆分提交。
 
 ## 致命陷阱速记

@@ -2,7 +2,7 @@
 
 - 日期：2026-12-01
 - 分支：`feat/main-zxh-react-antd-ui`（按 branch-create 规范，基于 origin/main）
-- 参考工程：kunpeng-engine `kunpeng/gateway/gateway-webapp/web`（React 18 + AntD 5 + Vite hash 路由 + react-i18next + 明暗双算法主题）
+- 参考工程：kunpeng-engine `orcheng/gateway/gateway-webapp/web`（React 18 + AntD 5 + Vite hash 路由 + react-i18next + 明暗双算法主题）
 - 状态：待评审
 
 ## 1. 是什么 / 为什么
@@ -12,7 +12,7 @@
 **不变的部分**：
 
 - **Tauri 桌面壳零改动**：`src-tauri/`（Rust、tauri.conf.json、打包配置）不动，前端仍是 vite 产物挂 `dist/`，`frontendDist` 与 devUrl 不变；
-- **建模器内核零改动**：`@kunpeng-io/bpmn-js` / `dmn-js` / `properties-panel` / `toolbar` / `linting` / `behaviors` 均为框架无关 JS，DOM 挂载式集成，只在 React 组件里换生命周期写法（onMounted/onBeforeUnmount/watch → useEffect/useRef）；内核 i18n 仍走 `@kunpeng-io/bpm-i18n` config 词典通道；
+- **建模器内核零改动**：`@orcheng/bpmn-js` / `dmn-js` / `properties-panel` / `toolbar` / `linting` / `behaviors` 均为框架无关 JS，DOM 挂载式集成，只在 React 组件里换生命周期写法（onMounted/onBeforeUnmount/watch → useEffect/useRef）；内核 i18n 仍走 `@orcheng/bpm-i18n` config 词典通道；
 - **框架无关代码直接复用**：`services/modelFile.ts`（Tauri fs/dialog）、`utils/{bpmn-templates,dmn-templates,hash,id}.ts`、内核集成逻辑本体、三语词典内容（格式从 TS 转为 react-i18next JSON）；
 - **Apache-2.0 协议头契约**（2026-11-27）：所有新建 `.ts/.tsx/.css` 文件带同款 Apache 头；`index.html` 在 `<!doctype html>` 后带 `<!-- -->` 头。
 
@@ -39,7 +39,7 @@
 | 2 | AntD 版本 | **6.7.2**（2026-12-01 用户定版：直接用最新版；`@ant-design/icons@6` 必须配套升级——icons v6 与 antd 5 不兼容；React ≥18；CSS 变量默认开启（Tauri WebView 满足）；Button `type` 拆为 `color`/`variant` 但保留别名；弹层 DOM 优化不依赖内部 .ant-* 结构）。参考工程（gateway-webapp，antd ^5.22.2）的模式可照搬，theme token/darkAlgorithm API 未变；engine 仓升级由其自行处理（2026-12-01 用户裁定，见 §4 阶段 5 取消说明） | — |
 | 3 | 状态管理 | **zustand**（四个 store 迁移直观） | 纯 Context + hooks（参考工程做法，但 tabs store 跨组件面大，样板多） |
 | 4 | 样式方案 | **纯 CSS + CSS 变量**（global.css + 按域拆分文件），`html[data-theme='dark']` 变量翻转；内核画布暗色仍走现有 `--bio-*` 令牌与 modeler-dark.css 覆盖 | 保留 UnoCSS（React 下可用但参考工程不用，两套并存冗余） |
-| 5 | 暗色主题 | AntD `darkAlgorithm` + `buildTheme(mode)`（照搬参考，品牌色/表面色按本仓现值重调）；FOUC 内联脚本进 index.html；持久化 key 延续现有 `kunpeng-theme-mode` | — |
+| 5 | 暗色主题 | AntD `darkAlgorithm` + `buildTheme(mode)`（照搬参考，品牌色/表面色按本仓现值重调）；FOUC 内联脚本进 index.html；持久化 key 延续现有 `orcheng-theme-mode` | — |
 | 6 | i18n | react-i18next，持久化 key 延续现有（语言检测/`html.lang`/`document.title` 随语言更新照搬参考）；**代码禁写死 UI 文案** | — |
 | 7 | 入口挂载点 | index.html 挂载点 id 由 `#app` 改 `#root`（React 惯例，Tauri 无感知） | 保留 #app |
 
@@ -78,7 +78,7 @@
 ### 阶段 1 基座切换
 
 - 依赖：新增 react 19.3 / react-dom / antd 6.7.2 / @ant-design/icons 6 / zustand 5 / react-router-dom 7 / i18next 27 / react-i18next 18 / @vitejs/plugin-react 6 / eslint-plugin-react-hooks 7；Vue 系依赖在阶段 3 统一剪除。
-- 工程：`vite.config.ts` 仅保留 `react()` 插件 + `__APP_VERSION__` define + `@` alias；`tsconfig.json` `jsx: react-jsx`、include 去 `.vue`；`.eslintrc.js` 去 vue parser；`index.html` 挂载点 `#root`、入口 `main.tsx`、FOUC 防闪内联脚本（读 `kunpeng-theme-mode` / `kunpeng-lang`）。
+- 工程：`vite.config.ts` 仅保留 `react()` 插件 + `__APP_VERSION__` define + `@` alias；`tsconfig.json` `jsx: react-jsx`、include 去 `.vue`；`.eslintrc.js` 去 vue parser；`index.html` 挂载点 `#root`、入口 `main.tsx`、FOUC 防闪内联脚本（读 `orcheng-theme-mode` / `orcheng-lang`）。
 - 基础设施：`stores/{theme,tabs,panelLayout,lintIssues}.ts` zustand 重写（持久化 key 不变）；`i18n/` react-i18next + 三语词典 `git mv` 迁入（词条原样）；`theme/index.ts` `buildTheme(isDark)`（品牌蓝 #165DFF，暗色 `darkAlgorithm`）；`CssVarsBridge.tsx` 把 AntD token 同步为 `--app-*`（替代 `--naive-*`）。
 - chrome 组件 TSX：TitleBar（AntD Dropdown：新建 / 更多 click 触发，语言 / 主题 hover 触发）、StatusBar、ProblemsPanel、VersionPopover、FlowAnimation、LogoHolo；ModelerLayout（Outlet 外壳 + OS 文件打开恢复）、HomeView、DesignerView 骨架；`styles/ui.css` 全量 chrome 样式（`--naive-*` → `--app-*`）。
 - 实测修正：`lintIssues.ts` selector 的 `?? []` 兜底改为模块级 `EMPTY_ISSUES`（字面量每次新引用 → `getSnapshot should be cached` → 整树崩）。

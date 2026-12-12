@@ -16,8 +16,8 @@
 
 import { create } from 'zustand';
 
-const STORAGE_KEY = 'kunpeng-panel-width';
-const PROBLEMS_HEIGHT_KEY = 'kunpeng-problems-height';
+const STORAGE_KEY = 'orcheng-panel-width';
+const PROBLEMS_HEIGHT_KEY = 'orcheng-problems-height';
 
 /** 属性面板默认宽度 */
 export const DEFAULT_PANEL_WIDTH = 340;

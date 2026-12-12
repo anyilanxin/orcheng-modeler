@@ -23,36 +23,36 @@ importers:
       '@codemirror/view':
         specifier: ^6.43.12
         version: 6.43.15
-      '@kunpeng-io/bpm-i18n':
-        specifier: 2026.11.20
-        version: 2026.11.20
-      '@kunpeng-io/bpmn-js':
-        specifier: 2026.11.19
-        version: 2026.11.19
-      '@kunpeng-io/bpmn-js-behaviors':
-        specifier: 2026.11.2
-        version: 2026.11.2
-      '@kunpeng-io/bpmn-js-properties-panel':
-        specifier: 2026.11.13
-        version: 2026.11.13(@kunpeng-io/bpmn-js@2026.11.19)(@kunpeng-io/properties-panel@2026.11.13)(diagram-js@15.28.1)
-      '@kunpeng-io/bpmn-js-toolbar':
-        specifier: 2026.11.19
-        version: 2026.11.19
-      '@kunpeng-io/dmn-js':
-        specifier: 2026.11.19
-        version: 2026.11.19
-      '@kunpeng-io/dmn-js-properties-panel':
-        specifier: 2026.11.13
-        version: 2026.11.13(@kunpeng-io/dmn-js@2026.11.19)(@kunpeng-io/properties-panel@2026.11.13)(diagram-js@15.28.1)
-      '@kunpeng-io/dmn-js-toolbar':
-        specifier: 2026.11.19
-        version: 2026.11.19
-      '@kunpeng-io/linting':
-        specifier: 2026.11.1
-        version: 2026.11.1
-      '@kunpeng-io/properties-panel':
-        specifier: 2026.11.13
-        version: 2026.11.13
+      '@orcheng/bpm-i18n':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/bpmn-js':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/bpmn-js-behaviors':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/bpmn-js-properties-panel':
+        specifier: 2026.12.2
+        version: 2026.12.2(@orcheng/bpmn-js@2026.12.2)(@orcheng/properties-panel@2026.12.2)(diagram-js@15.28.1)
+      '@orcheng/bpmn-js-toolbar':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/dmn-js':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/dmn-js-properties-panel':
+        specifier: 2026.12.2
+        version: 2026.12.2(@orcheng/dmn-js@2026.12.2)(@orcheng/properties-panel@2026.12.2)(diagram-js@15.28.1)
+      '@orcheng/dmn-js-toolbar':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/linting':
+        specifier: 2026.12.2
+        version: 2026.12.2
+      '@orcheng/properties-panel':
+        specifier: 2026.12.2
+        version: 2026.12.2
       '@tauri-apps/api':
         specifier: ^2.11.1
         version: 2.12.4
@@ -653,89 +653,11 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@kunpeng-io/bpm-i18n@2026.11.20':
-    resolution: {integrity: sha512-W+0I5ie2S4vwFblXfwPe7sQ1yVF3IqmJjGq9mEa6by+/hB88u4o4acUOEvmHVIgqIVNHJUZsgO825JBykRXLjg==}
-
-  '@kunpeng-io/bpmn-js-behaviors@2026.11.2':
-    resolution: {integrity: sha512-stbaccLrJBsTRfOKlB5L6Sn44ZlpnxvEdZGv6OFnh5jIE7aNboXU9goxXrzstwTB4jjtTxiSWUE9XuKNLfk4bA==}
-
-  '@kunpeng-io/bpmn-js-properties-panel@2026.11.13':
-    resolution: {integrity: sha512-l1jQwVR0QydgMM76TRXbSXdZP+i7pVbo9i7I9+g963xnYM7266/EIyXTWuhhnAJc074Eisrwlc1An+Xp9vS6SQ==}
-    peerDependencies:
-      '@kunpeng-io/bpmn-js': '*'
-      '@kunpeng-io/properties-panel': '*'
-      diagram-js: '*'
-
-  '@kunpeng-io/bpmn-js-toolbar@2026.11.19':
-    resolution: {integrity: sha512-onapUm6u9IKtSL05MCvMlO4f40hISPk0jWCJBYQwNMGJ+uF779iYDqx7sYd1ZTeJx6fQ67oMY88sl5CKwdQv+A==}
-
-  '@kunpeng-io/bpmn-js@2026.11.19':
-    resolution: {integrity: sha512-7Evzky9HAZyLxyt/QEkq6TDF1gdmpBDle+dDimoeCHnEBWUE208eocrnvSkipNbE+ne7+fpSBfi5UY+Wzril1g==}
-
-  '@kunpeng-io/bpmn-js@2026.11.9':
-    resolution: {integrity: sha512-56ArcsvPIiCPmnRGefJY2gw4+TqOoouZ0mzSjxfaABTU/tWPM1gx3/C3UaPf4dDbw4i1U1HNCQMrufIRNQSD2g==}
-
-  '@kunpeng-io/bpmnlint-plugin-kunpeng-compat@2026.11.1':
-    resolution: {integrity: sha512-DHb19USxG90/5COyEeP2v1VRtKTRGxD/qmyNXK6BegTOhxW6B2WYULJVexzgKJZ3WAew4BikqRaA81RXpylw8Q==}
-    engines: {node: '>= 20'}
-    peerDependencies:
-      bpmnlint: '>= 11.6.0'
-
-  '@kunpeng-io/dmn-js-properties-panel@2026.11.13':
-    resolution: {integrity: sha512-Kh4uBUjuNvJ76Idc2w1FBPK+gCDsrhmMj7M06w2d8IiHHv67EH78CKU830HtHADkjhnLzCFSqkjQ0SwjLSiFcQ==}
-    peerDependencies:
-      '@kunpeng-io/dmn-js': '*'
-      '@kunpeng-io/properties-panel': '*'
-      diagram-js: '*'
-
-  '@kunpeng-io/dmn-js-toolbar@2026.11.19':
-    resolution: {integrity: sha512-mRXem+CbuyviGyK04VH8u1nwvPS2R0ugkQNkNBm4fPqbu6bl+pRzeJNsoXG4PoiopuNuKO6zT1Z70m8JagwE7Q==}
-
-  '@kunpeng-io/dmn-js@2026.11.19':
-    resolution: {integrity: sha512-4GpZJtwON2QxfXiroF5gVC3mGCmCfb/gB8ibCvjks3tCshT/7l5DOA92p9QBFJfsQpW4LpBYkTp309AlNgLC2w==}
-
-  '@kunpeng-io/expression-analyzer@2026.10.3':
-    resolution: {integrity: sha512-PeSVU3k5Q9U5PULnsgt+AfuZb+iaDTQJXeAleD0zQtPdZtjJIR9pdS5HObVxBMsd9SvWly7ZYjq3ppuTKUhNyg==}
-    engines: {node: '>= 20'}
-
-  '@kunpeng-io/expression-builtins@2026.10.3':
-    resolution: {integrity: sha512-pZHcAnqcNDIi2261Y9JHP2N5Kmu+GpXdul1KVD/xqRM0TjSkviqViO5O9gHvOJX9Tq+QtmJdvTnq7nqCiqRJNw==}
-
-  '@kunpeng-io/expression-editor@2026.10.3':
-    resolution: {integrity: sha512-8Kztv6vUdB25CSP3TYlsK+WeRnp/7312eEQd4J6eCdATIZqVPhxGBoMsuUo2w4AtPo6n/VyxpRinRzGUxcYcCg==}
-    engines: {node: '>= 20'}
-
-  '@kunpeng-io/expression-lint@2026.10.3':
-    resolution: {integrity: sha512-yl7Qg6J/cuI6eYnsx6T2oiC10vDznnQR/ZkXY08h2fDJcBrgp7hPLI9lA/IctDBHix67m8Ys/cE51HE+okzncw==}
-
-  '@kunpeng-io/extract-process-variables@2026.10.3':
-    resolution: {integrity: sha512-rNZ13YVnEYvGNcKV4kLXm4LpRoBNSY8zpQQr5Rbf49KoM0d+dbcAc49zwfseUlxvViveiRkLgHS1hVefgbfF1Q==}
-
-  '@kunpeng-io/kernel-shared@2026.10.4':
-    resolution: {integrity: sha512-2XyWkuRfA62p9fXBVKGzf8c8aYjw9O14Uge/zOiXUnvEMjJZyqrezrMv/SQCDOwE8aJCLHOeoJy4A52uNFuEGg==}
-
-  '@kunpeng-io/kunpeng-bpmn-moddle@2026.11.4':
-    resolution: {integrity: sha512-2FC9XCUAWj/O/KHr7U8TJZf8r/iywhIfW3PhIzNET3BPcU6/tRINAlHGDtNmTVPByUXnZOBJIidukcm6hlpJwA==}
-
-  '@kunpeng-io/kunpeng-dmn-moddle@2026.10.4':
-    resolution: {integrity: sha512-+mtueIrZewx9i74JpcwaRvG0tUc7zZ9DznUWj1KTW8HvCcZvAlnBMlcaXWCEN0JuahDnWh0Qp2o2nfXunTd/ig==}
-
-  '@kunpeng-io/lang-expression@2026.10.3':
-    resolution: {integrity: sha512-qLrAd3itYPmQGqHLv4wFAp1zUn6f9yD5GcEKVY7vgjEyCej7f2CmlxwnNEpxvvrMT58dA5wdRqvpFBNh5fHFEQ==}
-    engines: {node: '>= 20.12.0'}
-
-  '@kunpeng-io/lezer-expression@2026.10.3':
-    resolution: {integrity: sha512-kI5WTziFWnYYNpzFiIJdS380AEv3bGN8rZlZJeQh44p3uIQahjw2lFkrR8Rt8n9IM7GcLJPIfutDIleYA2/MYQ==}
-    engines: {node: '>= 20.12.0'}
-
-  '@kunpeng-io/linting@2026.11.1':
-    resolution: {integrity: sha512-iqivBZ6M1HlOVC1AmnvKl3KcVz6cDMnDFpREx2TzMi2ux4IT5Ww5zBwvO0vEvz4P5ZAu/wv+qhEiL7bvQ/3wqw==}
-
-  '@kunpeng-io/properties-panel@2026.11.13':
-    resolution: {integrity: sha512-XRkRrpGoD1uqAnbJIyqYnZbyY3XmI0co4qHdFKLlpF3ZwtixfxohaCCMrR0/x7IRcxhtO5X2bU/k1odqGxUJ8Q==}
-
   '@lezer/common@1.5.3':
     resolution: {integrity: sha512-H0iErY4e43LpXbYDyBci5W4v/RwTgGV3YzYOlJPiGZ8RY8w51kVE+xLn1tg3Z6UmSfyETvtsUK3r7YsgDQEI7Q==}
+
+  '@lezer/common@1.5.7':
+    resolution: {integrity: sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==}
 
   '@lezer/highlight@1.2.5':
     resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
@@ -745,6 +667,9 @@ packages:
 
   '@lezer/lr@1.4.11':
     resolution: {integrity: sha512-UwgZcl1R66H2hDzBrA7kWyYmX6s8p5TQ+e/t7CuvgCtBEPxbEPaHYHu+pJBvTvDotEJpuQkJjbXuHiw5Cixxgw==}
+
+  '@lezer/lr@1.4.13':
+    resolution: {integrity: sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==}
 
   '@lezer/xml@1.0.6':
     resolution: {integrity: sha512-CdDwirL0OEaStFue/66ZmFSeppuL6Dwjlk8qk153mSQwiSH/Dlri4GNymrNWnUmPl2Um7QfV1FO9KFUyX3Twww==}
@@ -780,6 +705,84 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
+
+  '@orcheng/bpm-i18n@2026.12.2':
+    resolution: {integrity: sha512-Qud4+qp8LJFMidrOEHEOUq6ORdaPhJZ9KHXzsyYp2d56K4KxTOFfjPxMcwZvutJO5bwbQP4fO8JKYWVGpafd/A==}
+
+  '@orcheng/bpmn-js-behaviors@2026.12.2':
+    resolution: {integrity: sha512-OTydqcH6ToGobGqR6D2LF2sL2JE/22IU9nwjH/poJ5frpJMh7Mx32OUGlg1xJVM9jELmi1PnO59dLg1DhBd11w==}
+
+  '@orcheng/bpmn-js-properties-panel@2026.12.2':
+    resolution: {integrity: sha512-K5vEsu1EZPCvGgSuxFHeaZn7lT6eNT66bdSe8vmO3vLf+dBQokfWUr7gacFhzzBcMZDyVkBAx/hyPZJ2odLpNQ==}
+    peerDependencies:
+      '@orcheng/bpmn-js': '*'
+      '@orcheng/properties-panel': '*'
+      diagram-js: '*'
+
+  '@orcheng/bpmn-js-toolbar@2026.12.2':
+    resolution: {integrity: sha512-R7d1VflXnudEG/tS88nO2BygYVsBmkhIM+V1lPCd7pgkJ1VGzGYXRdv8EIJjeqa+X/rUkTTrQwMFs2MSbdM5/g==}
+
+  '@orcheng/bpmn-js@2026.12.2':
+    resolution: {integrity: sha512-SUPcjjeVAiTMDUXTgMTt77/+JE0wXcszAlwrHYe74ogshtL5Gd6UWwQ4OQjmb7/3qfyRzQ25zDx5YLCi3CfGaA==}
+
+  '@orcheng/bpmnlint-plugin-orcheng-compat@2026.12.2':
+    resolution: {integrity: sha512-bwFP6ezWanPi+1HkMybGiTs9zg7ueon8G3HlAt5haHjnh5VYkKI+2s6GVF8l6gZkx8a+yBOxy0dd8g89c0xt+g==}
+    engines: {node: '>= 20'}
+    peerDependencies:
+      bpmnlint: '>= 11.6.0'
+
+  '@orcheng/dmn-js-properties-panel@2026.12.2':
+    resolution: {integrity: sha512-2mg0H3f4RoradOQZrGGLA1vh1x1wnqhjmjYcKrFjqyHnj2dIK3lzRau6NtIjnP6uOq22+pTQDQ9szzex2WaPJw==}
+    peerDependencies:
+      '@orcheng/dmn-js': '*'
+      '@orcheng/properties-panel': '*'
+      diagram-js: '*'
+
+  '@orcheng/dmn-js-toolbar@2026.12.2':
+    resolution: {integrity: sha512-tUyRA4dhMSMB/eiV4FhJj6eC82sv6Wvn8HSPJOk8eTiEcMGmLr6T7N+rqxWPnzUS2FsvQbxdOFy/KFwaKRP46g==}
+
+  '@orcheng/dmn-js@2026.12.2':
+    resolution: {integrity: sha512-7WdN7qvrtZuJyN8miV7dNEI06mENqy5Ah2bLOPw9zLiJSFw9RF2gwfuwKfauQZs3I9KnDVIXq8muDdJ/xs+lZQ==}
+
+  '@orcheng/expression-analyzer@2026.12.2':
+    resolution: {integrity: sha512-9qIvkRQmEZ6d1dHuGYcYmMDwUHZ1OiNPKCDHibhQ73AgZgQztlIQ1l17raFs2tcO1nR2xVVPh49BxWA6I8udQQ==}
+    engines: {node: '>= 20'}
+
+  '@orcheng/expression-builtins@2026.12.2':
+    resolution: {integrity: sha512-95UyqMalf6RGOMCsYFg5/0ejhvaW6WxHhtO+i8+wimv2lup67Ybnup6LmWMIH1pK5pxYO7mJ8tFZ951CaChpYA==}
+
+  '@orcheng/expression-editor@2026.12.2':
+    resolution: {integrity: sha512-M6beO4vZiTPd9uh3KOzCEPP8qLFmgs85BkognaAIHpX5LR4TUmve4AFcT+Cogzg3nxRIvF5Okl3Bc8xaw7FFEA==}
+    engines: {node: '>= 20'}
+
+  '@orcheng/expression-lint@2026.12.2':
+    resolution: {integrity: sha512-/a/YdbPtBQxJ57JoF0cwEa6/t7EztyK06SY0Hz2IGxAXfTJZNyJJGNhW0KZsytOaSo6iukAOrK344nvf6jifyA==}
+
+  '@orcheng/extract-process-variables@2026.12.2':
+    resolution: {integrity: sha512-BzaDYezF+50wuKvoXV6Z4ticIuoz4Ztss4T+vtuD3vhrchsSt/+gPltUT3c3tKD8/5YWf9QvsS8gccJhrs0Gjg==}
+
+  '@orcheng/kernel-shared@2026.12.2':
+    resolution: {integrity: sha512-A0Q0xlLdkQHut3KlGRN8uKhx0h5YEO86wOHJN8aAiqBX0FPfnD/9n3t6Sn2o6DLG8Xzx+2FA38aGZw0MzcZdCQ==}
+
+  '@orcheng/lang-expression@2026.12.2':
+    resolution: {integrity: sha512-6h2Tr+eAc7yRRSc5k7DdNtaNP0qe/mhWyiE+h/cJYb5yA/rehdni8UL1XEIpyBEy3nGdneogUPcuKUHom1Hgyw==}
+    engines: {node: '>= 20.12.0'}
+
+  '@orcheng/lezer-expression@2026.12.2':
+    resolution: {integrity: sha512-sZm3t5RxX40YxQsKVJ7zsQ/gM3C+AN01re6NhTUg7PM9YAyLlZsWtgieNDQlNdv8RPddlcqYIyR5ksAu6ZHg4g==}
+    engines: {node: '>= 20.12.0'}
+
+  '@orcheng/linting@2026.12.2':
+    resolution: {integrity: sha512-fG0dwlD/HOpCYbaFjRpIGPz6kInzP1W/VfeH3RICadHj5UhBJmkvxhoWQ1G/ycWsix77t0NxeGGIZHhxSJDMoQ==}
+
+  '@orcheng/orcheng-bpmn-moddle@2026.12.2':
+    resolution: {integrity: sha512-sBXyDmpwgorw8zl1Pmn560cLlZHvOskrQucBU5gA25FbqY4v3n7hGOhzPwGddqmyUTYxjUB3s0dG1TWi7K4u/g==}
+
+  '@orcheng/orcheng-dmn-moddle@2026.12.2':
+    resolution: {integrity: sha512-Bf77v39t1EsyX8V6r+49lowfpC7vCS3cGjxCJuPMiGMaMNc8jHMZVuD4GidPT7b5FM8EchkXOsLon0kQu3aW3A==}
+
+  '@orcheng/properties-panel@2026.12.2':
+    resolution: {integrity: sha512-EtzTRaa7CQou8O1vAZ5K7HINtrlLPgVBgowYfZ4Tf1m01v9YQFbUvFGel8ENuowulvrzOJ8s+XfjroG858fP1A==}
 
   '@oxc-project/types@0.154.0':
     resolution: {integrity: sha512-KYOUGQFlLWR+s4QMV2Q9ko38TZm7EdO87Qm7rvZLqk/webse/cDjtyxKhg/47l0byCbs/k46LT8qc4PKjAikzA==}
@@ -5177,202 +5180,9 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@kunpeng-io/bpm-i18n@2026.11.20': {}
-
-  '@kunpeng-io/bpmn-js-behaviors@2026.11.2':
-    dependencies:
-      '@kunpeng-io/bpmn-js': 2026.11.9
-      diagram-js: 15.28.1
-      ids: 3.0.2
-      min-dash: 5.1.0
-    transitivePeerDependencies:
-      - preact-render-to-string
-
-  '@kunpeng-io/bpmn-js-properties-panel@2026.11.13(@kunpeng-io/bpmn-js@2026.11.19)(@kunpeng-io/properties-panel@2026.11.13)(diagram-js@15.28.1)':
-    dependencies:
-      '@kunpeng-io/bpmn-js': 2026.11.19
-      '@kunpeng-io/extract-process-variables': 2026.10.3
-      '@kunpeng-io/properties-panel': 2026.11.13
-      array-move: 4.0.0
-      diagram-js: 15.28.1
-      ids: 3.0.2
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-
-  '@kunpeng-io/bpmn-js-toolbar@2026.11.19': {}
-
-  '@kunpeng-io/bpmn-js@2026.11.19':
-    dependencies:
-      '@kunpeng-io/kernel-shared': 2026.10.4
-      '@kunpeng-io/kunpeng-bpmn-moddle': 2026.11.4
-      bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
-      didi: 11.0.1
-      htm: 3.1.1
-      ids: 3.0.2
-      inherits-browser: 0.1.0
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-      moddle: 8.2.1
-      moddle-xml: 12.3.2(moddle@8.2.1)
-      tiny-svg: 4.1.4
-    transitivePeerDependencies:
-      - preact-render-to-string
-
-  '@kunpeng-io/bpmn-js@2026.11.9':
-    dependencies:
-      '@kunpeng-io/kernel-shared': 2026.10.4
-      '@kunpeng-io/kunpeng-bpmn-moddle': 2026.11.4
-      bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
-      didi: 11.0.1
-      htm: 3.1.1
-      ids: 3.0.2
-      inherits-browser: 0.1.0
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-      moddle: 8.2.1
-      moddle-xml: 12.3.2(moddle@8.2.1)
-      tiny-svg: 4.1.4
-    transitivePeerDependencies:
-      - preact-render-to-string
-
-  '@kunpeng-io/bpmnlint-plugin-kunpeng-compat@2026.11.1(bpmnlint@11.15.0)':
-    dependencies:
-      '@bpmn-io/moddle-utils': 0.3.0
-      '@bpmn-io/semver-compat': 0.1.0
-      '@kunpeng-io/expression-analyzer': 2026.10.3
-      '@kunpeng-io/expression-builtins': 2026.10.3
-      '@kunpeng-io/lezer-expression': 2026.10.3
-      bpmnlint: 11.15.0
-      bpmnlint-utils: 1.1.1
-      min-dash: 5.1.0
-      semver-compare: 1.0.0
-
-  '@kunpeng-io/dmn-js-properties-panel@2026.11.13(@kunpeng-io/dmn-js@2026.11.19)(@kunpeng-io/properties-panel@2026.11.13)(diagram-js@15.28.1)':
-    dependencies:
-      '@kunpeng-io/dmn-js': 2026.11.19
-      '@kunpeng-io/properties-panel': 2026.11.13
-      diagram-js: 15.28.1
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-
-  '@kunpeng-io/dmn-js-toolbar@2026.11.19': {}
-
-  '@kunpeng-io/dmn-js@2026.11.19':
-    dependencies:
-      '@kunpeng-io/kernel-shared': 2026.10.4
-      '@kunpeng-io/kunpeng-bpmn-moddle': 2026.11.4
-      '@kunpeng-io/kunpeng-dmn-moddle': 2026.10.4
-      bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
-      didi: 11.0.1
-      dmn-moddle: 12.2.1
-      htm: 3.1.1
-      ids: 3.0.2
-      inferno: 5.6.3
-      inferno-create-element: 5.6.3(inferno@5.6.3)
-      inherits-browser: 0.1.0
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-      moddle: 8.2.1
-      moddle-xml: 12.3.2(moddle@8.2.1)
-      table-js: 9.4.0(diagram-js@15.28.1)(inferno@5.6.3)
-      tiny-svg: 4.1.4
-    transitivePeerDependencies:
-      - preact-render-to-string
-
-  '@kunpeng-io/expression-analyzer@2026.10.3':
-    dependencies:
-      '@kunpeng-io/lezer-expression': 2026.10.3
-      '@lezer/common': 1.5.3
-
-  '@kunpeng-io/expression-builtins@2026.10.3': {}
-
-  '@kunpeng-io/expression-editor@2026.10.3':
-    dependencies:
-      '@bpmn-io/cm-theme': 0.2.2(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
-      '@codemirror/autocomplete': 6.20.4
-      '@codemirror/commands': 6.11.1
-      '@codemirror/language': 6.13.1
-      '@codemirror/lint': 6.9.7
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
-      '@kunpeng-io/expression-builtins': 2026.10.3
-      '@kunpeng-io/expression-lint': 2026.10.3
-      '@kunpeng-io/lang-expression': 2026.10.3
-      '@lezer/highlight': 1.2.5
-      min-dom: 5.3.0
-      mitt: 3.0.1
-
-  '@kunpeng-io/expression-lint@2026.10.3':
-    dependencies:
-      '@codemirror/language': 6.13.1
-      '@kunpeng-io/lezer-expression': 2026.10.3
-
-  '@kunpeng-io/extract-process-variables@2026.10.3':
-    dependencies:
-      min-dash: 5.1.0
-
-  '@kunpeng-io/kernel-shared@2026.10.4': {}
-
-  '@kunpeng-io/kunpeng-bpmn-moddle@2026.11.4': {}
-
-  '@kunpeng-io/kunpeng-dmn-moddle@2026.10.4': {}
-
-  '@kunpeng-io/lang-expression@2026.10.3':
-    dependencies:
-      '@codemirror/autocomplete': 6.20.4
-      '@codemirror/language': 6.13.1
-      '@kunpeng-io/lezer-expression': 2026.10.3
-      '@lezer/common': 1.5.3
-
-  '@kunpeng-io/lezer-expression@2026.10.3':
-    dependencies:
-      '@lezer/common': 1.5.3
-      '@lezer/highlight': 1.2.5
-      '@lezer/lr': 1.4.11
-      min-dash: 5.1.0
-
-  '@kunpeng-io/linting@2026.11.1':
-    dependencies:
-      '@bpmn-io/diagram-js-ui': 0.2.4
-      '@kunpeng-io/bpmnlint-plugin-kunpeng-compat': 2026.11.1(bpmnlint@11.15.0)
-      '@kunpeng-io/kunpeng-bpmn-moddle': 2026.11.4
-      bpmn-moddle: 10.3.1
-      bpmnlint: 11.15.0
-      bpmnlint-utils: 1.1.1
-      clsx: 2.1.1
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-      modeler-moddle: 0.2.0
-      semver-compare: 1.0.0
-    transitivePeerDependencies:
-      - preact-render-to-string
-
-  '@kunpeng-io/properties-panel@2026.11.13':
-    dependencies:
-      '@carbon/icons': 11.92.0
-      '@codemirror/autocomplete': 6.20.4
-      '@codemirror/commands': 6.11.1
-      '@codemirror/lang-json': 6.0.2
-      '@codemirror/language': 6.13.1
-      '@codemirror/lint': 6.9.7
-      '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.15
-      '@kunpeng-io/expression-editor': 2026.10.3
-      classnames: 2.5.1
-      focus-trap: 8.2.5
-      min-dash: 5.1.0
-      min-dom: 5.3.0
-      preact: 11.0.1
-    transitivePeerDependencies:
-      - preact-render-to-string
-
   '@lezer/common@1.5.3': {}
+
+  '@lezer/common@1.5.7': {}
 
   '@lezer/highlight@1.2.5':
     dependencies:
@@ -5387,6 +5197,10 @@ snapshots:
   '@lezer/lr@1.4.11':
     dependencies:
       '@lezer/common': 1.5.3
+
+  '@lezer/lr@1.4.13':
+    dependencies:
+      '@lezer/common': 1.5.7
 
   '@lezer/xml@1.0.6':
     dependencies:
@@ -5440,6 +5254,182 @@ snapshots:
       '@emnapi/runtime': 1.10.0
       '@tybys/wasm-util': 0.10.4
     optional: true
+
+  '@orcheng/bpm-i18n@2026.12.2': {}
+
+  '@orcheng/bpmn-js-behaviors@2026.12.2':
+    dependencies:
+      '@orcheng/bpmn-js': 2026.12.2
+      diagram-js: 15.28.1
+      ids: 3.0.2
+      min-dash: 5.1.0
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@orcheng/bpmn-js-properties-panel@2026.12.2(@orcheng/bpmn-js@2026.12.2)(@orcheng/properties-panel@2026.12.2)(diagram-js@15.28.1)':
+    dependencies:
+      '@orcheng/bpmn-js': 2026.12.2
+      '@orcheng/extract-process-variables': 2026.12.2
+      '@orcheng/properties-panel': 2026.12.2
+      array-move: 4.0.0
+      diagram-js: 15.28.1
+      ids: 3.0.2
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+
+  '@orcheng/bpmn-js-toolbar@2026.12.2': {}
+
+  '@orcheng/bpmn-js@2026.12.2':
+    dependencies:
+      '@orcheng/kernel-shared': 2026.12.2
+      '@orcheng/orcheng-bpmn-moddle': 2026.12.2
+      bpmn-moddle: 10.3.1
+      diagram-js: 15.28.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      didi: 11.0.1
+      htm: 3.1.1
+      ids: 3.0.2
+      inherits-browser: 0.1.0
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+      moddle: 8.2.1
+      moddle-xml: 12.3.2(moddle@8.2.1)
+      tiny-svg: 4.1.4
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@orcheng/bpmnlint-plugin-orcheng-compat@2026.12.2(bpmnlint@11.15.0)':
+    dependencies:
+      '@bpmn-io/moddle-utils': 0.3.0
+      '@bpmn-io/semver-compat': 0.1.0
+      '@orcheng/expression-analyzer': 2026.12.2
+      '@orcheng/expression-builtins': 2026.12.2
+      '@orcheng/lezer-expression': 2026.12.2
+      bpmnlint: 11.15.0
+      bpmnlint-utils: 1.1.1
+      min-dash: 5.1.0
+      semver-compare: 1.0.0
+
+  '@orcheng/dmn-js-properties-panel@2026.12.2(@orcheng/dmn-js@2026.12.2)(@orcheng/properties-panel@2026.12.2)(diagram-js@15.28.1)':
+    dependencies:
+      '@orcheng/dmn-js': 2026.12.2
+      '@orcheng/properties-panel': 2026.12.2
+      diagram-js: 15.28.1
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+
+  '@orcheng/dmn-js-toolbar@2026.12.2': {}
+
+  '@orcheng/dmn-js@2026.12.2':
+    dependencies:
+      '@orcheng/kernel-shared': 2026.12.2
+      '@orcheng/orcheng-bpmn-moddle': 2026.12.2
+      '@orcheng/orcheng-dmn-moddle': 2026.12.2
+      bpmn-moddle: 10.3.1
+      diagram-js: 15.28.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      didi: 11.0.1
+      dmn-moddle: 12.2.1
+      htm: 3.1.1
+      ids: 3.0.2
+      inferno: 5.6.3
+      inferno-create-element: 5.6.3(inferno@5.6.3)
+      inherits-browser: 0.1.0
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+      moddle: 8.2.1
+      moddle-xml: 12.3.2(moddle@8.2.1)
+      table-js: 9.4.0(diagram-js@15.28.1)(inferno@5.6.3)
+      tiny-svg: 4.1.4
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@orcheng/expression-analyzer@2026.12.2':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@orcheng/lezer-expression': 2026.12.2
+
+  '@orcheng/expression-builtins@2026.12.2': {}
+
+  '@orcheng/expression-editor@2026.12.2':
+    dependencies:
+      '@bpmn-io/cm-theme': 0.2.2(@codemirror/state@6.7.6)(@codemirror/view@6.43.15)
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.7
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@lezer/highlight': 1.2.5
+      '@orcheng/expression-builtins': 2026.12.2
+      '@orcheng/expression-lint': 2026.12.2
+      '@orcheng/lang-expression': 2026.12.2
+      min-dom: 5.3.0
+      mitt: 3.0.1
+
+  '@orcheng/expression-lint@2026.12.2':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@orcheng/lezer-expression': 2026.12.2
+
+  '@orcheng/extract-process-variables@2026.12.2':
+    dependencies:
+      min-dash: 5.1.0
+
+  '@orcheng/kernel-shared@2026.12.2': {}
+
+  '@orcheng/lang-expression@2026.12.2':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@lezer/common': 1.5.7
+      '@orcheng/lezer-expression': 2026.12.2
+
+  '@orcheng/lezer-expression@2026.12.2':
+    dependencies:
+      '@lezer/common': 1.5.7
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.13
+      min-dash: 5.1.0
+
+  '@orcheng/linting@2026.12.2':
+    dependencies:
+      '@bpmn-io/diagram-js-ui': 0.2.4
+      '@orcheng/bpmnlint-plugin-orcheng-compat': 2026.12.2(bpmnlint@11.15.0)
+      '@orcheng/orcheng-bpmn-moddle': 2026.12.2
+      bpmn-moddle: 10.3.1
+      bpmnlint: 11.15.0
+      bpmnlint-utils: 1.1.1
+      clsx: 2.1.1
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+      modeler-moddle: 0.2.0
+      semver-compare: 1.0.0
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@orcheng/orcheng-bpmn-moddle@2026.12.2': {}
+
+  '@orcheng/orcheng-dmn-moddle@2026.12.2': {}
+
+  '@orcheng/properties-panel@2026.12.2':
+    dependencies:
+      '@carbon/icons': 11.92.0
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/lang-json': 6.0.2
+      '@codemirror/language': 6.13.1
+      '@codemirror/lint': 6.9.7
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@orcheng/expression-editor': 2026.12.2
+      classnames: 2.5.1
+      focus-trap: 8.2.5
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+      preact: 11.0.1
+    transitivePeerDependencies:
+      - preact-render-to-string
 
   '@oxc-project/types@0.154.0': {}
 

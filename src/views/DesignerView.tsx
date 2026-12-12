@@ -60,7 +60,7 @@ export default function DesignerView() {
 
   /**
    * 处理 modeler 校验结果
-   * @kunpeng-io/linting 返回扁平的 reports 数组，每项 { id, message, category, rule }
+   * @orcheng/linting 返回扁平的 reports 数组，每项 { id, message, category, rule }
    * 这里映射为 ProblemItem[] 写入 store（跨 ModelerLayout / DesignerView 兄弟层级共享）
    */
   function handleLint(tabId: string, reports: any[]) {

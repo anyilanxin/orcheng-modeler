@@ -2,7 +2,7 @@
 
 👋 欢迎使用 **TvTa UI**！这是一个专为小白和全栈开发者设计的现代化桌面应用模板。无论你是使用 macOS 还是 Windows，都可以通过本项目快速构建出一个美观、功能强大的桌面软件。
 
-本项目基于 **Tauri 2.0**（高性能、小体积）、**React 19** 和 **Ant Design 6**（通用 UI 组件库）构建，建模器内核来自 npm 包 `@kunpeng-io/*`。
+本项目基于 **Tauri 2.0**（高性能、小体积）、**React 19** 和 **Ant Design 6**（通用 UI 组件库）构建，建模器内核来自 npm 包 `@orcheng/*`。
 
 ---
 
@@ -70,7 +70,7 @@ cd tvta-ui
 
 ### 第二步：安装依赖
 
-这一步会下载所有需要的第三方库（React, Ant Design, 建模器内核 `@kunpeng-io/*` 等）。
+这一步会下载所有需要的第三方库（React, Ant Design, 建模器内核 `@orcheng/*` 等）。
 
 ```bash
 pnpm install
@@ -157,7 +157,7 @@ const service = axios.create({
 ## 📂 项目结构一览
 
 ```
-kunpeng-modeler/
+orcheng-modeler/
 ├── src/
 │   ├── components/      # 建模器宿主组件（BpmnModeler / DmnModeler / CodeEditor）
 │   │   └── modeler/     # 应用 chrome（TitleBar / StatusBar / ProblemsPanel / VersionPopover）
@@ -189,9 +189,9 @@ kunpeng-modeler/
 
 ### 协议合规反馈
 
-本仓库在合规上尽力完整遵循各上游依赖的开源协议（建模器内核来自 npm 包 `@kunpeng-io/*`，其自身协议义务由对应包承载）。如发现协议违反、版权署名错误或其他合规问题，请通过以下方式反馈：
+本仓库在合规上尽力完整遵循各上游依赖的开源协议（建模器内核来自 npm 包 `@orcheng/*`，其自身协议义务由对应包承载）。如发现协议违反、版权署名错误或其他合规问题，请通过以下方式反馈：
 
-1. 提交 [GitHub Issue](https://github.com/anyilanxin/kunpeng-modeler/issues/new)
+1. 提交 [GitHub Issue](https://github.com/anyilanxin/orcheng-modeler/issues/new)
 2. 邮件 anyilanxin@aliyun.com
 
 我们承诺及时核实每一份报告，确认后在合理时间内修复（补署名、修正协议标注或移除代码），并在 issue 上公布结果。

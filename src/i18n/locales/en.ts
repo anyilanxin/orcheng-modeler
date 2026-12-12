@@ -20,10 +20,10 @@ export default {
     version: __APP_VERSION__,
   },
   about: {
-    productName: 'Kunpeng Modeler',
+    productName: 'Orcheng Modeler',
     versionLabel: 'Version',
     description: 'An all-in-one BPMN / DMN modeling tool for process design, decision tables, and model validation.',
-    copyright: '© 2026 Kunpeng. All rights reserved.',
+    copyright: '© 2026 Orcheng. All rights reserved.',
   },
   home: {
     subtitle: 'All-in-one BPMN / DMN modeling tool',

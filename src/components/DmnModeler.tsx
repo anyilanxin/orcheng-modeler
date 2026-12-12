@@ -20,19 +20,19 @@ import type { MouseEvent as ReactMouseEvent, Ref } from 'react';
 import {
   DmnPropertiesPanelModule,
   DmnPropertiesProviderModule,
-  KunpengPropertiesProviderModule,
-} from '@kunpeng-io/dmn-js-properties-panel';
+  OrchengPropertiesProviderModule,
+} from '@orcheng/dmn-js-properties-panel';
 // CSS（diagram-js 表面 + 组件皮肤，须在 diagram-js.css 之后引入；图标全部内联 SVG 无字体图标）
 import 'diagram-js/assets/diagram-js.css';
-import '@kunpeng-io/dmn-js/styles';
-import '@kunpeng-io/dmn-js-toolbar/styles';
-import '@kunpeng-io/dmn-js-properties-panel/dist/assets/properties-panel.css';
-// DMN 核心（@kunpeng-io 新内核：根命名导出 Modeler；kunpeng 扩展内置、下钻 overview 自带）
-import { Modeler as DmnJs } from '@kunpeng-io/dmn-js';
+import '@orcheng/dmn-js/styles';
+import '@orcheng/dmn-js-toolbar/styles';
+import '@orcheng/dmn-js-properties-panel/dist/assets/properties-panel.css';
+// DMN 核心（@orcheng 新内核：根命名导出 Modeler；orcheng 扩展内置、下钻 overview 自带）
+import { Modeler as DmnJs } from '@orcheng/dmn-js';
 // 内核悬浮工具栏插件（撤销/重做/重置/缩放；宿主动作经 dmnToolbar.actions）
-import { DmnToolbarModule } from '@kunpeng-io/dmn-js-toolbar';
+import { DmnToolbarModule } from '@orcheng/dmn-js-toolbar';
 // 内核双语词典（config 通道——构造期语言装配，见包头条注释；DI 整替被默认模块 __init__ 早捕获否决）
-import { dmnI18nConfig } from '@kunpeng-io/bpm-i18n';
+import { dmnI18nConfig } from '@orcheng/bpm-i18n';
 // 第三方扩展模块
 import gridModule from 'diagram-js-grid';
 
@@ -178,7 +178,7 @@ export default function DmnModeler({
     const additionalModules = [
       DmnPropertiesPanelModule,
       DmnPropertiesProviderModule,
-      KunpengPropertiesProviderModule,
+      OrchengPropertiesProviderModule,
       gridModule,
       DmnToolbarModule,
     ];
@@ -187,7 +187,7 @@ export default function DmnModeler({
     // config 平铺（不再按 drd/decisionTable/literalExpression/common 分视图装配）
     const config: any = {
       container: canvasEl,
-      // 工具栏插件：重置画布用宿主模板（保 kunpeng 扩展命名空间标记）
+      // 工具栏插件：重置画布用宿主模板（保 orcheng 扩展命名空间标记）
       dmnToolbar: {
         resetXml: () => createEmptyDmn(),
       },

@@ -24,7 +24,7 @@ rustup target add x86_64-pc-windows-msvc
 ### 2. Node 依赖
 
 ```bash
-cd dists/kunpeng-modeler
+cd dists/orcheng-modeler
 pnpm install
 ```
 
@@ -79,7 +79,7 @@ rustflags = [
 
 ## 打包命令
 
-所有命令在 `dists/kunpeng-modeler/` 目录下执行。
+所有命令在 `dists/orcheng-modeler/` 目录下执行。
 
 ### 打包 Apple 芯片 DMG（M1/M2/M3/M4）
 
@@ -88,7 +88,7 @@ npm run build:dmg-arm
 ```
 
 - Target: `aarch64-apple-darwin`
-- 产物: `src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Kunpeng Modeler_0.1.0_aarch64.dmg`
+- 产物: `src-tauri/target/aarch64-apple-darwin/release/bundle/dmg/Orcheng Modeler_0.1.0_aarch64.dmg`
 - 适用: 所有 Apple 芯片 Mac
 
 ### 打包 Intel 芯片 DMG
@@ -98,7 +98,7 @@ npm run build:dmg-intel
 ```
 
 - Target: `x86_64-apple-darwin`
-- 产物: `src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/Kunpeng Modeler_0.1.0_x64.dmg`
+- 产物: `src-tauri/target/x86_64-apple-darwin/release/bundle/dmg/Orcheng Modeler_0.1.0_x64.dmg`
 - 适用: 所有 Intel 芯片 Mac（2020 年前机型）
 
 ### 打包 Windows NSIS 安装包
@@ -109,7 +109,7 @@ npm run build:exe
 
 - Target: `x86_64-pc-windows-msvc`
 - Bundler: `nsis`
-- 产物: `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/Kunpeng Modeler_0.1.0_x64-setup.exe`
+- 产物: `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/Orcheng Modeler_0.1.0_x64-setup.exe`
 - 适用: Windows 10/11 (64 位)
 
 ### 快捷命令
@@ -126,11 +126,11 @@ npm run build:exe
 ```
 src-tauri/target/
 ├── aarch64-apple-darwin/release/bundle/dmg/
-│   └── Kunpeng Modeler_0.1.0_aarch64.dmg        # Apple 芯片
+│   └── Orcheng Modeler_0.1.0_aarch64.dmg        # Apple 芯片
 ├── x86_64-apple-darwin/release/bundle/dmg/
-│   └── Kunpeng Modeler_0.1.0_x64.dmg             # Intel 芯片
+│   └── Orcheng Modeler_0.1.0_x64.dmg             # Intel 芯片
 └── x86_64-pc-windows-msvc/release/bundle/nsis/
-    └── Kunpeng Modeler_0.1.0_x64-setup.exe       # Windows 安装包
+    └── Orcheng Modeler_0.1.0_x64-setup.exe       # Windows 安装包
 ```
 
 ---

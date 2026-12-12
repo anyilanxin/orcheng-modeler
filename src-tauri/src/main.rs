@@ -18,5 +18,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    kunpeng_modeler_lib::run()
+    orcheng_modeler_lib::run()
 }

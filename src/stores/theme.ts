@@ -16,7 +16,7 @@
 
 import { create } from 'zustand';
 
-const STORAGE_KEY = 'kunpeng-theme-mode';
+const STORAGE_KEY = 'orcheng-theme-mode';
 
 export type ThemeMode = 'light' | 'dark' | 'auto';
 

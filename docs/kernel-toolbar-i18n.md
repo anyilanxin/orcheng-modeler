@@ -1,10 +1,10 @@
 # 顶部工具栏替换为内核插件 + 内核 i18n 接入
 
-> 2026-11-18 立项。分支 `feat/kernel-toolbar-i18n`（自 main 切）。配套内核仓文档：kunpeng-bpm-inner `design-docs/工具栏重置画布与i18n插件.md`（内核侧重置画布补齐 + `@kunpeng-io/i18n` 新包先行开发，本仓消费）。
+> 2026-11-18 立项。分支 `feat/kernel-toolbar-i18n`（自 main 切）。配套内核仓文档：kunpeng-bpm-inner `design-docs/工具栏重置画布与i18n插件.md`（内核侧重置画布补齐 + `@orcheng/i18n` 新包先行开发，本仓消费）。
 
 ## 一、是什么 / 为什么
 
-自研悬浮工具栏 `src/components/modeler/CanvasToolbar.vue`（~300 行：校验/模拟/撤销/重做/重置/缩放/横纵切换/适应，手工 inject modelerRef 调命令）整体退役，改为装配内核 `@kunpeng-io/bpmn-js-toolbar` / `@kunpeng-io/dmn-js-toolbar` 插件（参考 anyi-platform `AnYiBpmnDesignerKunpeng.vue` 接入方式：additionalModules + `bpmnToolbar.actions` + styles）；同时接入内核新 i18n 插件 `@kunpeng-io/i18n`，内核 UI 文案（palette/pad/菜单/工具栏/DMN 视图）随应用语言中英切换。
+自研悬浮工具栏 `src/components/modeler/CanvasToolbar.vue`（~300 行：校验/模拟/撤销/重做/重置/缩放/横纵切换/适应，手工 inject modelerRef 调命令）整体退役，改为装配内核 `@orcheng/bpmn-js-toolbar` / `@orcheng/dmn-js-toolbar` 插件（参考 anyi-platform `AnYiBpmnDesignerKunpeng.vue` 接入方式：additionalModules + `bpmnToolbar.actions` + styles）；同时接入内核新 i18n 插件 `@orcheng/i18n`，内核 UI 文案（palette/pad/菜单/工具栏/DMN 视图）随应用语言中英切换。
 
 收益：工具栏能力与内核同源演进（内核已多出：颜色组、按钮禁用态同步、溢出收纳「更多」弹层、真实校验开关、只读态适配）；宿主删一块自维护 UI；建模器 UI 双语化零自研。
 
@@ -22,8 +22,8 @@
 
 ## 三、改动面
 
-1. **依赖**：+ `@kunpeng-io/bpmn-js-toolbar` / `@kunpeng-io/dmn-js-toolbar` / `@kunpeng-io/i18n`；按内核发版升级受影响包（bpmn-js / dmn-js / dmn-js-properties-panel 等）。
-2. **BpmnModeler.vue**：`additionalModules` += `BpmnToolbarModule`；构造项 `bpmnToolbar: { resetXml: () => createEmptyBpmn() }`（保 kunpeng/modeler 命名空间与版本标记）+ `bpmnI18n: bpmnI18nConfig(locale)`（内核契约 pivot 后为 **config 词典通道**，非 DI 模块——palette 等默认模块 `__init__` 急切构造先于 additionalModules 覆盖，DI 替换对早捕获消费者不生效）；import `@kunpeng-io/bpmn-js-toolbar/styles`。
+1. **依赖**：+ `@orcheng/bpmn-js-toolbar` / `@orcheng/dmn-js-toolbar` / `@orcheng/i18n`；按内核发版升级受影响包（bpmn-js / dmn-js / dmn-js-properties-panel 等）。
+2. **BpmnModeler.vue**：`additionalModules` += `BpmnToolbarModule`；构造项 `bpmnToolbar: { resetXml: () => createEmptyBpmn() }`（保 orcheng/modeler 命名空间与版本标记）+ `bpmnI18n: bpmnI18nConfig(locale)`（内核契约 pivot 后为 **config 词典通道**，非 DI 模块——palette 等默认模块 `__init__` 急切构造先于 additionalModules 覆盖，DI 替换对早捕获消费者不生效）；import `@orcheng/bpmn-js-toolbar/styles`。
 3. **DmnModeler.vue**：同款 `DmnToolbarModule` + `dmnToolbar: { resetXml: () => createEmptyDmn() }` + `dmnI18n: dmnI18nConfig(locale)` + styles。
 4. **删除**：`CanvasToolbar.vue`、DesignerView 挂载与 `modelerRef` inject 链、`locales/*/toolbar.*` 词条。
 5. **重置后状态同步**：内核重置走 importXML → 挂 `import.done` 监听 saveXML→`tabsStore.updateXml`（现有 `commandStack.changed` 同步不覆盖 import 路径；tab 切换导入也会触发，hash 判脏幂等无害）。
@@ -79,7 +79,7 @@
 
 ### S5 语言目录规范化 + 繁體中文接入（2026-11-19 完成）
 
-- 内核 `@kunpeng-io/i18n@2026.11.20`：目录约定 `src/<locale>/{bpmn,dmn,panel}.ts`（en=源码 key 透传无目录），新增 `zh-TW/`（OpenCC s2twp 由 zh-CN 生成：網關→閘道器/資料庫/訊息 台正词组）。
+- 内核 `@orcheng/i18n@2026.11.20`：目录约定 `src/<locale>/{bpmn,dmn,panel}.ts`（en=源码 key 透传无目录），新增 `zh-TW/`（OpenCC s2twp 由 zh-CN 生成：網關→閘道器/資料庫/訊息 台正词组）。
 - 宿主：`locales/zh-TW.ts`（OpenCC 转换 70 条 UI 词条：儲存/支援/視覺化）+ supportLanguages 增繁體中文 + naive-ui zhTW/dateZhTW + 两 Modeler locale 映射增 'zh-TW' 直传。
 - 验证：zh-CN 基线 → 切繁體：宿主 UI（屬性面板）/内核 palette（建立中間/邊界事件）/工具栏（重置畫布/適應畫布/開啟校驗）/面板（常規/歷史清理/執行監聽器）三层全繁体，画布重建存活。
 - 排障记录：切换后内核英文假象 = 旧 dev server 未死（`pkill -f "vite.*1420"` 不匹配进程 cmdline `…/vite.js`，新 server 启动即端口冲突退出，响应的是装 .20 前的旧进程缓存 .19 无 zh-TW）——按 `项目路径/node_modules.*vite` 模式杀净重启后全绿。教训：重启 dev 必查 pgrep 实际进程。

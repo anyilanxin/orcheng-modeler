@@ -28,10 +28,10 @@ export function createEmptyBpmn(): string {
                   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
                   id="${definitionsId}"
                   targetNamespace="http://bpmn.io/schema/bpmn"
-                  xmlns:kunpeng="http://anyilanxin.com/schema/kunpeng/1.0"
+                  xmlns:orcheng="http://anyilanxin.com/schema/orcheng/1.0"
                   xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0"
-                  exporter="Kunpeng Modeler" exporterVersion="${__APP_VERSION__}"
-                  modeler:executionPlatform="Kunpeng Cloud"
+                  exporter="Orcheng Modeler" exporterVersion="${__APP_VERSION__}"
+                  modeler:executionPlatform="Orcheng Cloud"
                   modeler:executionPlatformVersion="${__APP_VERSION__}">
   <bpmn:process id="${processId}" isExecutable="true">
     <bpmn:startEvent id="StartEvent_1" />

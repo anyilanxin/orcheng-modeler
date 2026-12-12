@@ -37,7 +37,7 @@
       </array>
       <key>LSItemContentTypes</key>
       <array>
-        <string>com.anyilanxin.kunpeng.bpmn</string>
+        <string>com.anyilanxin.orcheng.bpmn</string>
       </array>
     </dict>
     <dict>
@@ -57,7 +57,7 @@
       </array>
       <key>LSItemContentTypes</key>
       <array>
-        <string>com.anyilanxin.kunpeng.dmn</string>
+        <string>com.anyilanxin.orcheng.dmn</string>
       </array>
     </dict>
   </array>
@@ -67,7 +67,7 @@
   <array>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>com.anyilanxin.kunpeng.bpmn</string>
+      <string>com.anyilanxin.orcheng.bpmn</string>
       <key>UTTypeDescription</key>
       <string>BPMN 2.0 模型</string>
       <key>UTTypeConformsTo</key>
@@ -91,7 +91,7 @@
     </dict>
     <dict>
       <key>UTTypeIdentifier</key>
-      <string>com.anyilanxin.kunpeng.dmn</string>
+      <string>com.anyilanxin.orcheng.dmn</string>
       <key>UTTypeDescription</key>
       <string>DMN 模型</string>
       <key>UTTypeConformsTo</key>

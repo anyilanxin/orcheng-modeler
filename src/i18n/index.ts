@@ -24,7 +24,7 @@ import zhTW from './locales/zh-TW';
 export type AppLanguage = 'zh-CN' | 'zh-TW' | 'en';
 
 /** 语言持久化 key（index.html FOUC 脚本同源） */
-export const LANG_STORAGE_KEY = 'kunpeng-lang';
+export const LANG_STORAGE_KEY = 'orcheng-lang';
 
 export const supportLanguages: { key: AppLanguage; label: string }[] = [
   { key: 'zh-CN', label: '简体中文' },

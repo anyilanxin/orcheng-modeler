@@ -29,8 +29,8 @@ export function createEmptyDmn(): string {
              id="${definitionsId}"
              namespace="https://anyilanxin.com/schema/1.0/dmn"
              xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0"
-             exporter="Kunpeng Modeler" exporterVersion="${__APP_VERSION__}"
-             modeler:executionPlatform="Kunpeng Cloud"
+             exporter="Orcheng Modeler" exporterVersion="${__APP_VERSION__}"
+             modeler:executionPlatform="Orcheng Cloud"
              modeler:executionPlatformVersion="${__APP_VERSION__}">
   <decision id="${decisionId}" name="Decision 1">
     <decisionTable id="DecisionTable_1">

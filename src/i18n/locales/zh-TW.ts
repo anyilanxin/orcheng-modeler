@@ -20,10 +20,10 @@ export default {
     version: __APP_VERSION__,
   },
   about: {
-    productName: 'Kunpeng Modeler',
+    productName: 'Orcheng Modeler',
     versionLabel: '版本',
     description: '一站式 BPMN / DMN 建模工具，支援流程圖設計、決策表編輯與模型校驗。',
-    copyright: '© 2026 Kunpeng. 保留所有權利。',
+    copyright: '© 2026 Orcheng. 保留所有權利。',
   },
   home: {
     subtitle: '一站式 BPMN / DMN 建模工具',

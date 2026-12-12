@@ -127,7 +127,7 @@ pnpm tauri build
 ### 5. 即时验证（不 rebuild，注入到已安装 app）
 
 ```bash
-APP="/Applications/Kunpeng Modeler.app"
+APP="/Applications/Orcheng Modeler.app"
 cp bpmn.icns dmn.icns "$APP/Contents/Resources/"
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f "$APP"
 killall Finder Dock

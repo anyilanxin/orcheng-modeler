@@ -1933,8 +1933,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "kunpeng-modeler"
-version = "2026.11.1"
+name = "orcheng-modeler"
+version = "2026.12.2"
 dependencies = [
  "cocoa",
  "objc",

@@ -6,7 +6,7 @@
 
 ## 1. 是什么 / 为什么
 
-本仓（kunpeng-modeler，桌面建模器宿主应用）当前**没有任何开源协议文件**：无 LICENSE、无 NOTICE、无源码协议头、package.json 无 license 字段、README 无协议章节。对外开源分发（GitHub + 安装包）前必须补齐。
+本仓（orcheng-modeler，桌面建模器宿主应用）当前**没有任何开源协议文件**：无 LICENSE、无 NOTICE、无源码协议头、package.json 无 license 字段、README 无协议章节。对外开源分发（GitHub + 安装包）前必须补齐。
 
 目标协议：**Apache License 2.0**（单协议仓）。协议文件与协议头格式**参考兄弟仓 kunpeng-engine**（`Projects/ay/kunpeng-engine-inner/kunpeng-engine`）：
 
@@ -40,7 +40,7 @@
 | # | 内容 | 说明 |
 |---|------|------|
 | 1 | 根 `LICENSE` | Apache-2.0 全文（复制引擎 `licenses/APACHE-2.0.txt`） |
-| 2 | 根 `NOTICE` | 简短署名，参考引擎格式：`Kunpeng Modeler` + `Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)` |
+| 2 | 根 `NOTICE` | 简短署名，参考引擎格式：`Orcheng Modeler` + `Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)` |
 | 3 | 源码协议头 | 约 45 个自研源码文件，按语言注释语法套用引擎头格式（仅含本仓版权行），详见 §3 范围表 |
 | 4 | `package.json` | 增加 `"license": "Apache-2.0"` |
 | 5 | `README.md` | 末尾增加「## License」章节：Apache-2.0 指向 LICENSE/NOTICE + 合规反馈渠道（参考引擎 README，简化为单协议版） |
@@ -92,7 +92,7 @@
 
 2026-11-27 实施（评审门通过后单阶段完成）：
 
-- 交付物落地：`LICENSE`（202 行 Apache-2.0 全文，复制自 kunpeng-engine `licenses/APACHE-2.0.txt`）、`NOTICE`（`Kunpeng Modeler` + `Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)`）、45 个源码文件协议头（TS/JS 19 + Vue 14 + CSS 2 + Rust 3 + SH 2 + NSIS 1 + HTML 1 + XML 2 + plist 1，全部纯新增行 0 删减，`git diff --numstat` 核实）、`package.json` `"license": "Apache-2.0"`、README 末尾 License 章节（含合规反馈渠道）。
+- 交付物落地：`LICENSE`（202 行 Apache-2.0 全文，复制自 kunpeng-engine `licenses/APACHE-2.0.txt`）、`NOTICE`（`Orcheng Modeler` + `Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)`）、45 个源码文件协议头（TS/JS 19 + Vue 14 + CSS 2 + Rust 3 + SH 2 + NSIS 1 + HTML 1 + XML 2 + plist 1，全部纯新增行 0 删减，`git diff --numstat` 核实）、`package.json` `"license": "Apache-2.0"`、README 末尾 License 章节（含合规反馈渠道）。
 - 排除清单零改动：`dist/index.html` 未手工触碰（构建再生属陷阱 #6 噪声，提交排除）；auto-imports.d.ts / components.d.ts / 全部 JSON / 锁文件 / 图标 / docs/ 均未加头。
 - 位置规则注意点：XML/plist 协议头放在 `<?xml?>` 声明（及 plist 的 `<!DOCTYPE>`）**之后**（注释前置会破坏 XML prolog 合法性）；sh 协议头放 shebang 之后；Vue 用文件顶部 `<!-- -->`（vite-plugin-vue 兼容）。
 - 验证证据：
@@ -102,4 +102,4 @@
   - 协议头计数 grep = 45 ✓；
   - `pnpm build:dmg` ✓（Rust 编译 + Info.plist 消费 + macOS 打包链路实测）；
   - `installer.nsi` 仅顶部新增 `;` 注释行，未重跑 Windows exe 交叉编译（该文件仅 NSIS 打包时消费，`;` 注释为 NSIS 基础语法，风险趋零；如需全量回归可跑 `pnpm build:exe-xwin`）。
-- 知识同步：AGENTS.md 增「开源协议」契约条目（新建源码文件必须带同款头 + 排除范围）；ZCode 记忆 kunpeng-modeler-overview 更新（MPL-2.0 旧制 → Apache-2.0 新制，防旧记忆误导）。
+- 知识同步：AGENTS.md 增「开源协议」契约条目（新建源码文件必须带同款头 + 排除范围）；ZCode 记忆 orcheng-modeler-overview 更新（MPL-2.0 旧制 → Apache-2.0 新制，防旧记忆误导）。

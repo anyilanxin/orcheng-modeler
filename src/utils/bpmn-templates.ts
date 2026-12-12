@@ -28,8 +28,8 @@ export function createEmptyBpmn(): string {
                   xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
                   id="${definitionsId}"
                   targetNamespace="http://bpmn.io/schema/bpmn"
-                  xmlns:orcheng="http://anyilanxin.com/schema/orcheng/1.0"
-                  xmlns:modeler="http://anyilanxin.com/schema/modeler/1.0"
+                  xmlns:orcheng="http://anyilanxin.com/orcheng/schema/bpmn/1.0"
+                  xmlns:modeler="http://anyilanxin.com/orcheng/schema/modeler/1.0"
                   exporter="Orcheng Modeler" exporterVersion="${__APP_VERSION__}"
                   modeler:executionPlatform="Orcheng Cloud"
                   modeler:executionPlatformVersion="${__APP_VERSION__}">

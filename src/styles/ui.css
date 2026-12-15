@@ -1073,11 +1073,11 @@ body {
   height: 60px;
   font-size: 30px;
   color: #fff;
-  background: linear-gradient(135deg, #4080ff, #165dff);
+  background: linear-gradient(135deg, #2563eb, #6366f1);
   border-radius: 15px;
   box-shadow:
-    0 0 24px rgb(22 93 255 / 40%),
-    0 8px 20px rgb(22 93 255 / 25%),
+    0 0 24px rgb(37 99 235 / 40%),
+    0 8px 20px rgb(99 102 241 / 25%),
     inset 0 1px 0 rgb(255 255 255 / 20%);
   animation: logoFloat 3.5s ease-in-out infinite;
 }

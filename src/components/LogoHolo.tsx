@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { CloudServerOutlined } from '@ant-design/icons';
+import BrandMark from '@/components/BrandMark';
 
 /**
  * Logo + 全息旋转环动画
@@ -30,7 +30,7 @@ export default function LogoHolo() {
         <circle cx="60" cy="60" r="48" fill="none" stroke="#165DFF" strokeWidth="1" strokeDasharray="20 6 4 6" opacity="0.35" />
       </svg>
       <div className="logo-box">
-        <CloudServerOutlined />
+        <BrandMark />
       </div>
     </div>
   );

@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-import { AppstoreOutlined, CloseOutlined } from '@ant-design/icons';
+import { CloseOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
+import BrandMark from '@/components/BrandMark';
 
 interface VersionPopoverProps {
   onClose: () => void;
@@ -37,7 +38,7 @@ export default function VersionPopover({ onClose }: VersionPopoverProps) {
         {/* 产品名 + 版本号 */}
         <div className="vp-header">
           <div className="vp-logo">
-            <AppstoreOutlined />
+            <BrandMark />
           </div>
           <div className="vp-title-block">
             <div className="vp-product">{t('about.productName')}</div>

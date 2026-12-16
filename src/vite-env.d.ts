@@ -16,6 +16,12 @@
 
 // / <reference types="vite/client" />
 
+// vite 资源导入：svg 按文件 URL 字符串引入（Vite 默认行为，未启 vite-svg-loader）
+declare module '*.svg' {
+  const src: string;
+  export default src;
+}
+
 // 编译期由 vite.config.ts 的 define 注入，取自 package.json 的 version 字段
 declare const __APP_VERSION__: string;
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="gDoc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.15" stop-color="#faf6ff"/>
+      <stop offset="0.5" stop-color="#ece0f8"/>
+      <stop offset="0.85" stop-color="#d0bdec"/>
+      <stop offset="1" stop-color="#b89ee0"/>
+    </linearGradient>
+    <linearGradient id="gFold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4edfb"/>
+      <stop offset="1" stop-color="#c9b1de"/>
+    </linearGradient>
+    <linearGradient id="gApp" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 文档柔和投影 -->
+  <path d="M180 90 L660 90 L860 290 L860 930 Q860 960 830 960 L210 960 Q180 960 180 930 Z"
+        fill="#000" opacity="0.08" transform="translate(6 10)"/>
+
+  <!-- 文档主体（纯渐变，无描边，5段渐变模拟凸起弧面） -->
+  <path d="M180 90 L660 90 L860 290 L860 930 Q860 960 830 960 L210 960 Q180 960 180 930 Z"
+        fill="url(#gDoc)"/>
+  <!-- 折角（极淡渐变，无阴影线） -->
+  <path d="M660 90 L860 290 L710 290 Q660 290 660 240 Z" fill="url(#gFold)" stroke="#e4d9f0" stroke-width="1.5"/>
+
+  <!-- 中心 DMN 表格（紫色） -->
+  <g transform="translate(342 342) scale(16)">
+    <path d="M5 2.996a2 2 0 00-2 2l-.006 14.012a2 2 0 002 2h14a2 2 0 002-1.999L21 4.997a2 2 0 00-2-2.001H5zM11 11l7.994.008v2.996L11 13.996V11zm0-5.996l7.994.01v3.99L11 8.994v-3.99zm-6 0l4 .01v3.99l-4-.01v-3.99zm3.977 8.992L4.994 14v-2.996L8.977 11v2.996zM4.994 16l3.983-.004V19l-3.983.004V16zM11 19.004v-3.012l7.994.008v3.008L11 19.004z" fill="#8b5cf6"/>
+  </g>
+
+  <!-- 左下角 Orcheng 徽标（与文档左下角重合，完全明亮） -->
+  <g opacity="1">
+    <rect x="180" y="760" width="200" height="200" rx="44" fill="#000" opacity="0.08" transform="translate(3 5)"/>
+    <rect x="180" y="760" width="200" height="200" rx="44" fill="url(#gApp)"/>
+    <g transform="translate(209.82 789.82) scale(0.7018)">
+      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M150 19 C140 16 130 15 120 15 H80 C42 15 20 42 20 75 V125 C20 158 42 185 80 185 H120 C158 185 180 158 180 125 V45 C180 39 177 34 172 30" stroke="#FFFFFF" stroke-width="11"/>
+        <circle cx="100" cy="100" r="40" stroke="#FFFFFF" stroke-width="8"/>
+      </g>
+      <g fill="#FFFFFF">
+        <rect x="76" y="84" width="12" height="32" rx="2"/>
+        <rect x="94" y="72" width="12" height="56" rx="2"/>
+        <rect x="118" y="84" width="12" height="32" rx="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

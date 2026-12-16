@@ -1,6 +1,6 @@
 [package]
 name = "orcheng-modeler"
-version = "2026.12.2"
+version = "2026.12.1"
 description = "Orcheng Modeler"
 authors = ["you"]
 edition = "2021"

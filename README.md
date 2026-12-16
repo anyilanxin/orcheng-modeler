@@ -1,5 +1,7 @@
 # Orcheng Modeler
 
+**简体中文** | [English](#english)
+
 跨平台桌面端 BPMN 2.0 / DMN 1.6 建模工具：业务流程图与决策表的可视化设计、模型校验与文件管理。
 
 基于 **Tauri 2.0 + React 19 + Ant Design 6** 构建，建模器内核来自 npm 包 [`@orcheng/*`](https://www.npmjs.com/search?q=%40orcheng)（开发仓：[kunpeng-bpm](https://github.com/anyilanxin/kunpeng-bpm)）。
@@ -107,3 +109,65 @@ orcheng-modeler/
 2. 邮件 anyilanxin@aliyun.com
 
 我们承诺及时核实每一份报告，确认后在合理时间内修复（补署名、修正协议标注或移除代码），并在 issue 上公布结果。
+
+---
+
+## English
+
+Cross-platform desktop modeling tool for BPMN 2.0 / DMN 1.6: visual design, model validation and file management for business process diagrams and decision tables.
+
+Built with **Tauri 2.0 + React 19 + Ant Design 6**; the modeling kernel ships as npm packages [`@orcheng/*`](https://www.npmjs.com/search?q=%40orcheng) (development repo: [kunpeng-bpm](https://github.com/anyilanxin/kunpeng-bpm)).
+
+[简体中文](#orcheng-modeler) | **English**
+
+### ✨ Features
+
+- **BPMN 2.0 process modeling** — visual diagram editing: properties panel, create/append elements, color picker, grid & minimap, kernel toolbar
+- **DMN 1.6 decision table modeling** — visual decision table editing with drill-down Overview
+- **Model validation** — built-in bpmnlint / dmnlint rule checks with a problems panel
+- **Expressions** — built-in expression language and editor (syntax highlighting / validation / built-in functions)
+- **Process variable helpers** — variable resolution and extraction
+- **Multi-tab editing** — edit multiple models at once; save current / save all
+- **File association** — double-click `.bpmn` / `.dmn` files to open them directly
+- **Light & dark themes** — light / dark / follow system, fully adapted UI and canvas
+- **UI languages** — Simplified Chinese / Traditional Chinese / English
+- **Cross-platform** — macOS (Intel / Apple Silicon), Windows
+
+### 📦 Download
+
+Grab the installer for your platform from [Releases](https://github.com/anyilanxin/orcheng-modeler/releases):
+
+| Platform | File |
+|----------|------|
+| macOS (Apple Silicon) | `Orcheng Modeler_<version>_aarch64.dmg` |
+| macOS (Intel) | `Orcheng Modeler_<version>_x64.dmg` |
+| Windows x64 | `Orcheng Modeler_<version>_x64-setup.exe` |
+
+- **Windows**: installers are unsigned; if SmartScreen appears, click "More info → Run anyway"
+- **macOS**: if "cannot verify the developer" appears, go to System Settings → Privacy & Security → "Open Anyway"
+
+### 🛠️ Local Development
+
+**Prerequisites**: [Node.js](https://nodejs.org/) (LTS), [Rust](https://www.rust-lang.org/tools/install), [pnpm](https://pnpm.io/)
+
+```bash
+pnpm install        # install dependencies
+pnpm tauri dev      # dev mode (vite @ localhost:1420 + desktop window)
+pnpm build          # frontend build (commit gate)
+npx tsc --noEmit    # type check
+pnpm build:dmg          # macOS dmg (current architecture)
+pnpm build:dmg-arm      # Apple Silicon dmg
+pnpm build:dmg-intel    # Intel dmg
+pnpm build:exe-xwin     # Windows NSIS installer (cross-compiled on macOS)
+pnpm build:exe          # Windows NSIS installer (native MSVC)
+```
+
+Installers land in `src-tauri/target/<target>/release/bundle/` (`dmg` / `nsis` subdirectories).
+
+> This repo hosts the shell only: canvas behavior, rendering, modeling APIs and spec semantics are developed in the kernel repo [kunpeng-bpm](https://github.com/anyilanxin/kunpeng-bpm), published to npm, and followed here via dependency upgrades.
+
+### 📄 License
+
+Released under the [Apache License 2.0](./LICENSE) (see also [NOTICE](./NOTICE)). All source files carry an Apache-2.0 header.
+
+For license compliance feedback (attribution errors, violations, etc.): open a [GitHub Issue](https://github.com/anyilanxin/orcheng-modeler/issues/new) or email anyilanxin@aliyun.com.

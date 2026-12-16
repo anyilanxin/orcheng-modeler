@@ -52,7 +52,8 @@ Orcheng Modeler：鲲鹏 BPMN 2.0 / DMN 1.6 桌面建模应用（**Tauri 2.0 + R
 6. 主题切换曾销毁画布容器（2026.10.5 根因修复）：内核包降级或升级后必须回归亮暗切换；
 7. 版本号只改根 `package.json`（`__APP_VERSION__` 编译期注入、tauri.conf.json 引用它），别处手改不生效或被覆盖；
 8. `dist/` 整目录在 .gitignore，但历史遗留 `dist/index.html` 处于 git 跟踪状态，status 常年出现它的改动——属构建产物噪声，提交时不要卷入，也不要擅自删跟踪（除非用户明确要求处理）；
-9. macOS 上打 Windows 包走 `build:exe-xwin`（cargo-xwin 交叉编译）；`build:exe` 留给 Windows 本机真 MSVC 环境。
+9. macOS 上打 Windows 包走 `build:exe-xwin`（cargo-xwin 交叉编译）；`build:exe` 留给 Windows 本机真 MSVC 环境；
+10. **svg 资产按 URL 引入 + `<img>` 渲染，禁止内联**（2026-12-16 tab 文件图标实践）：filetype 两个图标 svg 的渐变 id 相同（`gDoc`/`gFold`/`gApp`），多实例内联会互相串用渐变；`*.svg` 模块声明在 `src/vite-env.d.ts`（`vite/client` 引用被注释）；原型见 `TitleBar.tsx` 的 `FileTypeIcon`，资产放 `src/assets/filetype/`（拷自 `src-tauri/icons/filetype`，UI 不跨目录引用打包目录）。
 
 ## 常用命令
 

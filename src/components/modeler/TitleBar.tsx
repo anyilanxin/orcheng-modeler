@@ -18,7 +18,7 @@ import { Dropdown } from 'antd';
 import type { MenuProps } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { setLanguage, supportLanguages } from '@/i18n';
 import { useLintIssuesStore } from '@/stores/lintIssues';
@@ -64,6 +64,9 @@ function themeIconSvg(mode: ThemeMode): string {
 export default function TitleBar() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
+  // 首页已有「新建 BPMN/DMN」卡片入口，＋/⋯ 仅设计器页显示
+  const isHome = location.pathname === '/';
 
   const tabs = useTabsStore((s) => s.tabs);
   const activeId = useTabsStore((s) => s.activeId);
@@ -328,20 +331,24 @@ export default function TitleBar() {
           </div>
         ))}
 
-        {/* 新建标签（跟随 tab 末尾） */}
-        <Dropdown trigger={['click']} placement="bottomLeft" menu={newMenu}>
-          <button className="doc-tab-add">＋</button>
-        </Dropdown>
+        {/* 新建标签（跟随 tab 末尾；首页走卡片入口，不显示） */}
+        {!isHome && (
+          <Dropdown trigger={['click']} placement="bottomLeft" menu={newMenu}>
+            <button className="doc-tab-add">＋</button>
+          </Dropdown>
+        )}
 
-        {/* 更多操作（跟随 tab 末尾） */}
-        <Dropdown trigger={['click']} placement="bottomLeft" menu={moreMenu}>
-          <button className="doc-tab-add" title={t('tabs.more')}>
-            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="butt" strokeLinejoin="miter" className="more-icon">
-              <path d="M38 25v-2h2v2h-2ZM23 25v-2h2v2h-2ZM8 25v-2h2v2H8Z" fill="currentColor" stroke="none" />
-              <path d="M38 25v-2h2v2h-2ZM23 25v-2h2v2h-2ZM8 25v-2h2v2H8Z" />
-            </svg>
-          </button>
-        </Dropdown>
+        {/* 更多操作（跟随 tab 末尾；首页不显示） */}
+        {!isHome && (
+          <Dropdown trigger={['click']} placement="bottomLeft" menu={moreMenu}>
+            <button className="doc-tab-add" title={t('tabs.more')}>
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="butt" strokeLinejoin="miter" className="more-icon">
+                <path d="M38 25v-2h2v2h-2ZM23 25v-2h2v2h-2ZM8 25v-2h2v2H8Z" fill="currentColor" stroke="none" />
+                <path d="M38 25v-2h2v2h-2ZM23 25v-2h2v2h-2ZM8 25v-2h2v2H8Z" />
+              </svg>
+            </button>
+          </Dropdown>
+        )}
       </div>
 
       {/* 右：操作 */}

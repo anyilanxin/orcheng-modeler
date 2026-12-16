@@ -304,15 +304,7 @@ export default function TitleBar() {
 
   return (
     <div className="titlebar">
-      {/* 左：品牌 */}
-      <div className="titlebar-left">
-        <div className="brand" onClick={() => navigate('/')}>
-          <div className="brand-dot">📊</div>
-          <span className="brand-name">Process Modeler</span>
-        </div>
-      </div>
-
-      {/* 中：标签页（含 + 和更多按钮，跟随 tab 流动） */}
+      {/* 左：标签页（含 + 和更多按钮，跟随 tab 流动） */}
       <div ref={tabsContainerRef} className="titlebar-tabs">
         {tabs.map((tab) => (
           <div

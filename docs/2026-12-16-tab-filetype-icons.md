@@ -52,3 +52,7 @@
   - 亮色主题（切换后）：同组验证全部正常；
   - DOM 检查：两个 svg < 4KB 被 Vite 内联为 data URL（`assetsInlineLimit` 默认行为），`img.complete && naturalWidth > 0` 加载成功；
   - 新建 BPMN 经下拉派发点击正常建 tab 并路由 `/designer/bpmn`。
+
+## 6. 终态：已回退（2026-12-16）
+
+用户实测后裁决：**文件图标观感不佳，回退为原单色齿轮/表格图标**（原指令「还是换成原来的吧」）。本件代码全量回退（`TitleBar.tsx` / `ui.css` / `vite-env.d.ts` / `src/assets/filetype/`），本文档保留作为需求与回退记录；AGENTS.md 陷阱速记 #10（svg 禁止内联）随之移除——其具体指针（`FileTypeIcon` / `src/assets/filetype/`）已不存在，通识留档于本节：**多实例内联同源 svg 会因渐变 id 相同互相串用，svg 资产如需复用应走 URL + `<img>`**。

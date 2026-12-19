@@ -14,13 +14,15 @@
  * limitations under the License.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import BpmnModeler from '@/components/BpmnModeler';
 import type { BpmnModelerApi } from '@/components/BpmnModeler';
 import DmnModeler from '@/components/DmnModeler';
 import type { DmnModelerApi } from '@/components/DmnModeler';
+import { engineListTemplates } from '@/services/engineGrpc';
+import { isTauriRuntime, useEngineConnectionStore } from '@/stores/engineConnection';
 import { useLintIssuesStore } from '@/stores/lintIssues';
 import type { ProblemItem } from '@/stores/lintIssues';
 import { usePanelLayoutStore } from '@/stores/panelLayout';
@@ -29,6 +31,29 @@ import { useIsDark } from '@/stores/theme';
 import HomeView from '@/views/HomeView';
 
 type ModelerHandle = BpmnModelerApi | DmnModelerApi;
+
+type ConnectorTemplate = Record<string, unknown>;
+
+/** 空模版列表（引用稳定，避免每次渲染触发内核重复 setTemplates） */
+const EMPTY_TEMPLATES: ConnectorTemplate[] = [];
+
+/**
+ * 同一模版编码（JSON id）在引擎中存在多个已部署版本时只保留最高版本
+ * （与 anyi-platform 建模器「同编码取最新」口径一致；模版 JSON 的 version 为准）
+ */
+function pickLatestByCode(list: ConnectorTemplate[]): ConnectorTemplate[] {
+  const latest = new Map<string, ConnectorTemplate>();
+  for (const tpl of list) {
+    const code = typeof tpl.id === 'string' ? tpl.id.trim() : '';
+    if (!code) continue;
+    const version = Number(tpl.version) || 0;
+    const current = latest.get(code);
+    if (!current || version > (Number(current.version) || 0)) {
+      latest.set(code, tpl);
+    }
+  }
+  return Array.from(latest.values());
+}
 
 export default function DesignerView() {
   const { i18n } = useTranslation();
@@ -39,6 +64,38 @@ export default function DesignerView() {
   const panelWidth = usePanelLayoutStore((s) => s.panelWidth);
   const setPanelWidth = usePanelLayoutStore((s) => s.setPanelWidth);
   const setShowPanel = usePanelLayoutStore((s) => s.setShowPanel);
+
+  const online = useEngineConnectionStore((s) => s.online);
+  const address = useEngineConnectionStore((s) => s.address);
+  const tls = useEngineConnectionStore((s) => s.tls);
+  const secret = useEngineConnectionStore((s) => s.secret);
+  const tenantId = useEngineConnectionStore((s) => s.tenantId);
+  const [engineTemplates, setEngineTemplates] = useState<Array<Record<string, unknown>>>([]);
+
+  // 在线模式：从引擎 ListTemplates 拉取连接器模版（引擎是模版的唯一数据源，同编码取最新）；离线模式清空
+  useEffect(() => {
+    if (!online || !isTauriRuntime()) {
+      setEngineTemplates(EMPTY_TEMPLATES);
+      return;
+    }
+    let disposed = false;
+    const conn = useEngineConnectionStore.getState();
+    engineListTemplates(conn, i18n.language)
+      .then((list) => {
+        if (!disposed) {
+          setEngineTemplates(pickLatestByCode(list.map((item) => item.template)));
+        }
+      })
+      .catch((err) => {
+        if (!disposed) {
+          console.warn('[DesignerView] fetch engine templates failed:', err);
+          setEngineTemplates(EMPTY_TEMPLATES);
+        }
+      });
+    return () => {
+      disposed = true;
+    };
+  }, [online, address, tls, secret, tenantId, i18n.language]);
 
   // 每个 tab 的 modeler ref 回调按 tabId 缓存，保证引用稳定：
   // 否则每次渲染 React 都会先以 null 再以实例调用新回调，来回改写 lint store
@@ -110,7 +167,12 @@ export default function DesignerView() {
             onUpdateShowPanel: setShowPanel,
           };
           return tab.type === 'bpmn' ? (
-            <BpmnModeler key={tab.id} {...shared} onLint={(reports) => handleLint(tab.id, reports)} />
+            <BpmnModeler
+              key={tab.id}
+              {...shared}
+              templates={engineTemplates}
+              onLint={(reports) => handleLint(tab.id, reports)}
+            />
           ) : (
             <DmnModeler key={tab.id} {...shared} />
           );

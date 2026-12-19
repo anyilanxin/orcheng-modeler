@@ -4,6 +4,17 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@orcheng/bpmn-js-element-templates@2026.12.3':
+    hash: c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73
+    path: patches/@orcheng__bpmn-js-element-templates@2026.12.3.patch
+  '@orcheng/bpmn-js@2026.12.3':
+    hash: e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c
+    path: patches/@orcheng__bpmn-js@2026.12.3.patch
+  '@orcheng/element-templates-validator@2026.12.3':
+    hash: f2694675bcc24af7515536e795df67c171667b4f9af2b054ea7eaa6c2f32b83f
+    path: patches/@orcheng__element-templates-validator@2026.12.3.patch
+
 importers:
 
   .:
@@ -28,13 +39,16 @@ importers:
         version: 2026.12.3
       '@orcheng/bpmn-js':
         specifier: 2026.12.3
-        version: 2026.12.3
+        version: 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
       '@orcheng/bpmn-js-behaviors':
         specifier: 2026.12.3
         version: 2026.12.3
+      '@orcheng/bpmn-js-element-templates':
+        specifier: 2026.12.3
+        version: 2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)(preact@11.0.1)
       '@orcheng/bpmn-js-properties-panel':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.3)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
       '@orcheng/bpmn-js-toolbar':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -47,6 +61,12 @@ importers:
       '@orcheng/dmn-js-toolbar':
         specifier: 2026.12.3
         version: 2026.12.3
+      '@orcheng/element-template-chooser':
+        specifier: 2026.12.4
+        version: 2026.12.4(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)
+      '@orcheng/element-template-icon-renderer':
+        specifier: 2026.12.3
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)
       '@orcheng/linting':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -712,6 +732,12 @@ packages:
   '@orcheng/bpmn-js-behaviors@2026.12.3':
     resolution: {integrity: sha512-sFVJYq/eKCxiYAW4ntn2PZuR+JmKxY5jrKoMwiiK2D/oX66PsvOQXCJOlqbTUUNcNUrmxrmKUL40zMY0heyKEA==}
 
+  '@orcheng/bpmn-js-element-templates@2026.12.3':
+    resolution: {integrity: sha512-G9gxRnbQ5DJ8gv1uRlv/K4ASyMuwN85t7Cl7xMv6gfrsQPo2lWKjA9KywNOW5nCFSyJDx63MIcJZ0gcEWmetmw==}
+    peerDependencies:
+      '@orcheng/bpmn-js': '*'
+      diagram-js: '>= 11.9'
+
   '@orcheng/bpmn-js-properties-panel@2026.12.3':
     resolution: {integrity: sha512-XnWCKG9HXXJ1NRpZVMU0r5Hrbynj1OA3kG+Pz8U3yEAY4GdJEEoevjqOE1jb3vceklc+qIyD2cO1pVkWnevgmQ==}
     peerDependencies:
@@ -743,6 +769,24 @@ packages:
 
   '@orcheng/dmn-js@2026.12.3':
     resolution: {integrity: sha512-7LJ3yrMcareLsKjJQBNERaI+RIfJSjwROjUMyCgJzVWO97WwQqaGeQ8WLL75DnTf5mcHpqoa7O8vwX4PCR4yjA==}
+
+  '@orcheng/element-template-chooser@2026.12.4':
+    resolution: {integrity: sha512-OCJWJa9EBEvqkIgFYETGu+HOMRIIK4CAgKMNNb+WhBGhgPVi16CXWxWaUK+NeMYWSZYWrzOpP2wiOkKVoGzjFw==}
+    peerDependencies:
+      '@orcheng/bpmn-js': '*'
+      diagram-js: '>= 11.9'
+
+  '@orcheng/element-template-icon-renderer@2026.12.3':
+    resolution: {integrity: sha512-3X+EPZaWt1K3WhUq88k0Xw2pmr2mcEC9Jfv/OwE9sM/8b9eJ2AFM8VEpks0+5ui+m2cude9hrtBSKWXW0nxDNA==}
+    peerDependencies:
+      '@orcheng/bpmn-js': '*'
+      diagram-js: '>= 11.9'
+
+  '@orcheng/element-templates-json-schema@2026.12.3':
+    resolution: {integrity: sha512-JZRzwHcOTgVLQtXVyl0xe6pI253SLn9RtSdct4wiJdBNTyfby0YEFdq5vEYG/0mrCMNYSp61EeUT7r2nYyEOjw==}
+
+  '@orcheng/element-templates-validator@2026.12.3':
+    resolution: {integrity: sha512-Mi+3cl/tQeETRkbvabylP1mFCOEsK8XtYTMwcpVTTXrpu7Tgt+fjpf9Po+Js8dP1daNbxpaPsfVMek0+GMS3zw==}
 
   '@orcheng/expression-analyzer@2026.12.3':
     resolution: {integrity: sha512-2R1M9Q90v7r5ug1Ae15VGp4MfEGyHEs5MDhY3aflrtR6Qfh95TznUD+ZTTWQZNaJI1+hBenD8JSAfFd7wmr7Og==}
@@ -3339,6 +3383,9 @@ packages:
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
 
+  json-source-map@0.6.1:
+    resolution: {integrity: sha512-1QoztHPsMQqhDq0hlXY5ZqcEdUzxQEIxgFkKl4WUp2pgShObl+9ovi4kRh2TfvAfxAoHOJ9vIMEqk3k4iex7tg==}
+
   json-stable-stringify-without-jsonify@1.0.1:
     resolution: {integrity: sha512-Bdboy+l7tA3OGW6FjyFHWkP5LuByj1Tk33Ljyq0axyzdk9//JSi2u3fP1QSmd1KNwq6VOKYGlAu87CisVir6Pw==}
 
@@ -3829,6 +3876,11 @@ packages:
     resolution: {integrity: sha512-spBB5sgC4cv2YcW03f/IAUN1pgDJWNWD8FzkyY4mArLUMJW+KlQhlmUdKAHQuPfb00Jl5xIfImeOsf6YL8QK7Q==}
     engines: {node: '>=0.10.0'}
 
+  preact-markup@2.1.1:
+    resolution: {integrity: sha512-8JL2p36mzK8XkspOyhBxUSPjYwMxDM0L5BWBZWxsZMVW8WsGQrYQDgVuDKkRspt2hwrle+Cxr/053hpc9BJwfw==}
+    peerDependencies:
+      preact: '>=10'
+
   preact@10.29.8:
     resolution: {integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==}
     peerDependencies:
@@ -4092,6 +4144,11 @@ packages:
 
   semver@7.8.5:
     resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+    engines: {node: '>=10'}
+    hasBin: true
+
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -4481,6 +4538,10 @@ packages:
 
   uuid@10.0.0:
     resolution: {integrity: sha512-8XkAphELsDnEGrDxUOHB3RGvXz6TeuYSGEZBOjtTtPm2lwhGBjLgOzLHB63IUWfBpNucQjND6d3AOudO+H3RWQ==}
+    hasBin: true
+
+  uuid@13.0.0:
+    resolution: {integrity: sha512-XQegIaBTVUjSHliKqcnFqYypAd4S+WCYt5NIeRs6w/UAry7z8Y9j5ZwRRL4kzq9U3sD6v+85er9FvkEaBpji2w==}
     hasBin: true
 
   vary@1.1.2:
@@ -5259,16 +5320,35 @@ snapshots:
 
   '@orcheng/bpmn-js-behaviors@2026.12.3':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.3
+      '@orcheng/bpmn-js': 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
       diagram-js: 15.28.1
       ids: 3.0.2
       min-dash: 5.1.0
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.3)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+  '@orcheng/bpmn-js-element-templates@2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)(preact@11.0.1)':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.3
+      '@orcheng/bpmn-js': 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
+      '@orcheng/element-templates-validator': 2026.12.3(patch_hash=f2694675bcc24af7515536e795df67c171667b4f9af2b054ea7eaa6c2f32b83f)
+      '@orcheng/extract-process-variables': 2026.12.3
+      bpmn-moddle: 10.3.1
+      bpmnlint: 11.15.0
+      classnames: 2.5.1
+      diagram-js: 15.28.1
+      ids: 3.0.2
+      min-dash: 5.1.0
+      min-dom: 5.3.0
+      preact-markup: 2.1.1(preact@11.0.1)
+      semver: 7.8.6
+      semver-compare: 1.0.0
+      uuid: 13.0.0
+    transitivePeerDependencies:
+      - preact
+
+  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+    dependencies:
+      '@orcheng/bpmn-js': 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
       '@orcheng/extract-process-variables': 2026.12.3
       '@orcheng/properties-panel': 2026.12.3
       array-move: 4.0.0
@@ -5279,7 +5359,7 @@ snapshots:
 
   '@orcheng/bpmn-js-toolbar@2026.12.3': {}
 
-  '@orcheng/bpmn-js@2026.12.3':
+  '@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)':
     dependencies:
       '@orcheng/kernel-shared': 2026.12.3
       '@orcheng/orcheng-bpmn-moddle': 2026.12.3
@@ -5343,6 +5423,26 @@ snapshots:
       tiny-svg: 4.1.4
     transitivePeerDependencies:
       - preact-render-to-string
+
+  '@orcheng/element-template-chooser@2026.12.4(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)':
+    dependencies:
+      '@orcheng/bpmn-js': 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
+      diagram-js: 15.28.1
+
+  '@orcheng/element-template-icon-renderer@2026.12.3(@orcheng/bpmn-js@2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c))(diagram-js@15.28.1)':
+    dependencies:
+      '@orcheng/bpmn-js': 2026.12.3(patch_hash=e0b44c92ca3d2cd01effa40b738c1bb449189a61af5a28e8d99a3203f2ec591c)
+      diagram-js: 15.28.1
+      inherits-browser: 0.1.0
+      tiny-svg: 4.1.4
+
+  '@orcheng/element-templates-json-schema@2026.12.3': {}
+
+  '@orcheng/element-templates-validator@2026.12.3(patch_hash=f2694675bcc24af7515536e795df67c171667b4f9af2b054ea7eaa6c2f32b83f)':
+    dependencies:
+      '@orcheng/element-templates-json-schema': 2026.12.3
+      json-source-map: 0.6.1
+      min-dash: 5.1.0
 
   '@orcheng/expression-analyzer@2026.12.3':
     dependencies:
@@ -8164,6 +8264,8 @@ snapshots:
 
   json-schema-traverse@1.0.0: {}
 
+  json-source-map@0.6.1: {}
+
   json-stable-stringify-without-jsonify@1.0.1: {}
 
   json2mq@0.2.0:
@@ -8697,6 +8799,10 @@ snapshots:
       posthtml-parser: 0.2.1
       posthtml-render: 1.4.0
 
+  preact-markup@2.1.1(preact@11.0.1):
+    dependencies:
+      preact: 11.0.1
+
   preact@10.29.8: {}
 
   preact@11.0.1: {}
@@ -8995,6 +9101,8 @@ snapshots:
   semver@7.7.4: {}
 
   semver@7.8.5: {}
+
+  semver@7.8.6: {}
 
   set-cookie-parser@2.7.3: {}
 
@@ -9490,6 +9598,8 @@ snapshots:
       which-typed-array: 1.1.24
 
   uuid@10.0.0: {}
+
+  uuid@13.0.0: {}
 
   vary@1.1.2: {}
 

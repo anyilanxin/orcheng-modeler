@@ -24,7 +24,12 @@ import {
   BpmnPropertiesProviderModule,
   OrchengPropertiesProviderModule,
 } from '@orcheng/bpmn-js-properties-panel';
+import { CloudElementTemplatesPropertiesProviderModule } from '@orcheng/bpmn-js-element-templates';
+import ElementTemplateChooserModule from '@orcheng/element-template-chooser';
+import ElementTemplateIconRenderer from '@orcheng/element-template-icon-renderer';
 import '@orcheng/properties-panel/assets/properties-panel.css';
+import '@orcheng/bpmn-js-element-templates/dist/assets/element-templates.css';
+import '@orcheng/element-template-chooser/styles';
 // BPMN 校验（@orcheng/linting：orcheng-compat 规则构建期内联 + 画布标注）
 import lintingModule from '@orcheng/linting/modeler';
 import { Linter } from '@orcheng/linting';
@@ -50,6 +55,12 @@ import '@orcheng/linting/assets/linting.css';
 import CodeEditor from '@/components/CodeEditor';
 // 本地工具
 import { createEmptyBpmn } from '@/utils/bpmn-templates';
+import {
+  bpmnReplaceCompatModule,
+  moddleCopyModule,
+  orchengHeaderModdleModule,
+  templateReplaceMenuModule,
+} from '@/utils/bpmnTemplateCompat';
 
 /** 宿主暴露给外部的建模器能力（TitleBar 保存、ProblemsPanel 跳转/刷新画布） */
 export interface BpmnModelerApi {
@@ -67,6 +78,8 @@ interface BpmnModelerProps {
   showPanel?: boolean;
   panelWidth?: number;
   viewMode?: 'model' | 'xml';
+  /** 连接器模版列表（由宿主从引擎 ListTemplates 拉取后传入） */
+  templates?: Array<Record<string, unknown>>;
   /** 非激活 tab：容器 display:none（v-show 语义，内核实例保留） */
   hidden?: boolean;
   onChange?: (xml: string) => void;
@@ -85,6 +98,7 @@ export default function BpmnModeler({
   showPanel = true,
   panelWidth = DEFAULT_PANEL_WIDTH,
   viewMode = 'model',
+  templates,
   hidden = false,
   onChange,
   onLint,
@@ -114,6 +128,8 @@ export default function BpmnModeler({
   // 回调经 ref 转发，避免事件总线 / document 级监听捕获过期闭包
   const callbacksRef = useRef({ onChange, onLint, onUpdatePanelWidth, onUpdateShowPanel });
   callbacksRef.current = { onChange, onLint, onUpdatePanelWidth, onUpdateShowPanel };
+  const templatesRef = useRef(templates);
+  templatesRef.current = templates;
 
   function saveAndEmit() {
     const modeler = modelerRef.current;
@@ -191,6 +207,13 @@ export default function BpmnModeler({
       BpmnPropertiesPanelModule,
       BpmnPropertiesProviderModule,
       OrchengPropertiesProviderModule,
+      CloudElementTemplatesPropertiesProviderModule,
+      bpmnReplaceCompatModule,
+      moddleCopyModule,
+      orchengHeaderModdleModule,
+      templateReplaceMenuModule,
+      ElementTemplateChooserModule,
+      ElementTemplateIconRenderer,
       MinimapModule,
       lintingModule,
       BpmnToolbarModule,
@@ -252,6 +275,13 @@ export default function BpmnModeler({
     // 创建 @orcheng/linting 的 Linter 实例（desktop modeler + cloud 规则）
     linterRef.current = new Linter({ modeler: 'desktop', type: 'cloud' });
 
+    // 引擎连接器模版：构造后注入（内核校验后生效；异步拉取完成由 templates effect 热更新）
+    const templateLoader = modeler.get<any>('elementTemplatesLoader', false);
+    templateLoader?.setTemplates(templatesRef.current ?? []);
+    modeler.on('elementTemplates.errors', (event: { errors?: unknown[] }) => {
+      console.warn('[BpmnModeler] element template errors', event?.errors);
+    });
+
     // 注册事件
     const eventBus = modeler.get('eventBus') as any;
     eventBus.on('element.changed', saveAndEmit);
@@ -294,6 +324,17 @@ export default function BpmnModeler({
     // panelId 随组件实例稳定；saveAndEmit/resizeCanvas 内部均经 ref 读取实时状态
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme, lang]);
+
+  // 引擎连接器模版变化：热更新到内核（离线或拉取失败为空列表，同样覆盖清空）
+  useEffect(() => {
+    const loader = modelerRef.current?.get<any>('elementTemplatesLoader', false);
+    if (!loader) return;
+    try {
+      loader.setTemplates(templates ?? []);
+    } catch (error) {
+      console.error('[BpmnModeler] set element templates failed', error);
+    }
+  }, [templates]);
 
   // 视图模式切换：xml → model 时把编辑器内容导入回 modeler
   const prevViewModeRef = useRef(viewMode);

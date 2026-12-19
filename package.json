@@ -26,11 +26,14 @@
     "@orcheng/bpm-i18n": "2026.12.3",
     "@orcheng/bpmn-js": "2026.12.3",
     "@orcheng/bpmn-js-behaviors": "2026.12.3",
+    "@orcheng/bpmn-js-element-templates": "2026.12.3",
     "@orcheng/bpmn-js-properties-panel": "2026.12.3",
     "@orcheng/bpmn-js-toolbar": "2026.12.3",
     "@orcheng/dmn-js": "2026.12.3",
     "@orcheng/dmn-js-properties-panel": "2026.12.3",
     "@orcheng/dmn-js-toolbar": "2026.12.3",
+    "@orcheng/element-template-chooser": "2026.12.4",
+    "@orcheng/element-template-icon-renderer": "2026.12.3",
     "@orcheng/linting": "2026.12.3",
     "@orcheng/properties-panel": "2026.12.3",
     "@tauri-apps/api": "^2.11.1",
@@ -89,5 +92,12 @@
     "vite-plugin-top-level-await": "^1.6.0",
     "vite-svg-loader": "^5.1.3",
     "vitest": "^3.2.7"
+  },
+  "pnpm": {
+    "patchedDependencies": {
+      "@orcheng/bpmn-js@2026.12.3": "patches/@orcheng__bpmn-js@2026.12.3.patch",
+      "@orcheng/bpmn-js-element-templates@2026.12.3": "patches/@orcheng__bpmn-js-element-templates@2026.12.3.patch",
+      "@orcheng/element-templates-validator@2026.12.3": "patches/@orcheng__element-templates-validator@2026.12.3.patch"
+    }
   }
 }

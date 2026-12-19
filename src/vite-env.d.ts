@@ -36,6 +36,7 @@ interface ImportMeta {
 // 两个属性面板家族包无 d.ts，按运行时契约声明
 declare module '@orcheng/bpmn-js-properties-panel';
 declare module '@orcheng/dmn-js-properties-panel';
+declare module '@orcheng/bpmn-js-element-templates';
 declare module 'bpmn-js-color-picker/colors';
 declare module 'diagram-js-grid';
 declare module 'diagram-js-minimap';

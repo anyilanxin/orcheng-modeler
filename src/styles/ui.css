@@ -354,6 +354,109 @@ body {
   flex: 1;
 }
 
+/* 底部引擎部署操作区 */
+.deploy-actions {
+  align-items: center;
+  padding: 0 8px;
+  border-right: 1px solid var(--app-border-color);
+}
+
+.deploy-actions .ant-btn {
+  font-size: 12px;
+  height: 22px;
+  padding: 0 8px;
+}
+
+/* 引擎连接状态按钮（四态：离线灰 / 检测黄 / 已连接绿 / 异常红） */
+.engine-status-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 12px;
+  color: var(--app-text-color-2);
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.engine-status-btn:hover {
+  background: var(--app-hover-color);
+  color: var(--app-text-color);
+}
+
+.engine-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.engine-status-btn.status-checking .engine-status-dot {
+  background: #f59e0b;
+  animation: engine-status-pulse 1.2s ease-in-out infinite;
+}
+
+.engine-status-btn.status-connected .engine-status-dot {
+  background: #10b981;
+}
+
+.engine-status-btn.status-error .engine-status-dot {
+  background: #ef4444;
+}
+
+@keyframes engine-status-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.engine-topology-card {
+  margin: 4px 0 16px;
+  padding: 10px 12px;
+  font-size: 12px;
+  background: var(--app-hover-color);
+  border: 1px solid var(--app-border-color);
+  border-radius: 6px;
+}
+
+.engine-topology-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.engine-broker-row {
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--app-border-color);
+}
+
+/* 部署结果弹框：定义列表分节标题 */
+.deploy-result-section {
+  margin-top: 16px;
+}
+
+.deploy-result-section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-color);
+}
+
+.deploy-result-empty {
+  padding: 12px 0;
+  font-size: 12px;
+  color: var(--app-text-color-3);
+  text-align: center;
+}
+
 /* 校验报错整块 */
 .seg-lint {
   cursor: pointer;

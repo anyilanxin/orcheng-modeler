@@ -16,6 +16,8 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+tonic-build = "0.12"
+prost-build = "0.13"
 
 [dependencies]
 tauri = { version = "2", features = [] }
@@ -29,6 +31,9 @@ tauri-plugin-fs = "2.5"
 tauri-plugin-store = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tonic = { version = "0.12", features = ["tls", "tls-webpki-roots"] }
+prost = "0.13"
 
 # 单例插件：仅桌面端需要，用于拦截第二次启动（如 Windows/Linux 下双击关联文件），
 # 把 argv 里的文件路径转发给已运行的主实例。

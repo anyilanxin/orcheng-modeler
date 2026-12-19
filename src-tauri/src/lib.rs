@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+mod engine_grpc;
+
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 use std::sync::Mutex;
 use tauri::{Emitter, Manager, PhysicalSize, RunEvent, WindowEvent};
@@ -357,7 +359,12 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             greet,
             take_opened_files,
-            set_titlebar_dark
+            set_titlebar_dark,
+            engine_grpc::engine_test_connection,
+            engine_grpc::engine_cluster_topology,
+            engine_grpc::engine_deploy,
+            engine_grpc::engine_deploy_and_start,
+            engine_grpc::engine_list_templates
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application");

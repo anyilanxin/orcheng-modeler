@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+import { SettingOutlined } from '@ant-design/icons';
 import { Dropdown } from 'antd';
 import type { MenuProps } from 'antd';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -26,8 +27,10 @@ import { usePanelLayoutStore } from '@/stores/panelLayout';
 import { isTabSaved, useTabsStore, type ModelTab } from '@/stores/tabs';
 import { useThemeStore, type ThemeMode } from '@/stores/theme';
 import { saveModelFile } from '@/services/modelFile';
+import { useEngineConnectionStore } from '@/stores/engineConnection';
 import { createEmptyBpmn } from '@/utils/bpmn-templates';
 import { createEmptyDmn } from '@/utils/dmn-templates';
+import EngineSettingsDrawer from './EngineSettingsDrawer';
 
 /* ---- 图标 SVG（用于渲染下拉项与按钮） ---- */
 const BPMN_ICON =
@@ -76,6 +79,7 @@ export default function TitleBar() {
   const setThemeMode = useThemeStore((s) => s.setMode);
   const showPanel = usePanelLayoutStore((s) => s.showPanel);
   const togglePanel = usePanelLayoutStore((s) => s.togglePanel);
+  const openEngineSettings = () => useEngineConnectionStore.getState().setDrawerOpen(true);
 
   /* ---- Tab 宽度自适应 ---- */
   const TAB_DEFAULT_WIDTH = 130;
@@ -353,6 +357,15 @@ export default function TitleBar() {
 
       {/* 右：操作 */}
       <div className="titlebar-right">
+        {/* 引擎连接设置 */}
+        <button
+          className="icon-action"
+          title={t('engine.settingsTitle')}
+          onClick={openEngineSettings}
+        >
+          <SettingOutlined style={{ fontSize: 16 }} />
+        </button>
+
         {/* 语言切换 */}
         <Dropdown trigger={['hover']} placement="bottomRight" menu={langMenu}>
           <button className="icon-action" title={t('settings.language')}>
@@ -409,6 +422,8 @@ export default function TitleBar() {
           </button>
         )}
       </div>
+
+      <EngineSettingsDrawer />
     </div>
   );
 }

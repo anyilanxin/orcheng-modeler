@@ -29,6 +29,7 @@ import {
   selectActiveViewMode,
   useTabsStore,
 } from '@/stores/tabs';
+import DeployActions from './DeployActions';
 import VersionPopover from './VersionPopover';
 
 export default function StatusBar() {
@@ -70,6 +71,9 @@ export default function StatusBar() {
 
   return (
     <div className="statusbar">
+      {/* 引擎部署与发起操作（靠左） */}
+      <DeployActions />
+
       {/* 视图切换 */}
       <button
         className={`seg view-toggle${viewMode === 'xml' ? ' active' : ''}`}

@@ -15,5 +15,18 @@
  */
 
 fn main() {
+    let protos = [
+        "proto/deployment_service.proto",
+        "proto/process_instance_service.proto",
+        "proto/cluster_manage_service.proto",
+    ];
+    for proto in &protos {
+        println!("cargo:rerun-if-changed={proto}");
+    }
+    tonic_build::configure()
+        .build_server(false)
+        .build_client(true)
+        .compile_protos(&protos, &["proto"])
+        .expect("failed to compile gateway proto contracts");
     tauri_build::build()
 }

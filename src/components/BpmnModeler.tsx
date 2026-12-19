@@ -16,6 +16,7 @@
 
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, Ref } from 'react';
+import { Alert, Button } from 'antd';
 
 // 鲲鹏私有模块（@orcheng 新内核：orcheng 扩展已内置，无需注册 moddleExtensions）
 import OrchengBehaviorModule from '@orcheng/bpmn-js-behaviors';
@@ -118,6 +119,8 @@ export default function BpmnModeler({
 
   // 属性面板挂载 ID（唯一，避免多实例冲突）
   const [panelId] = useState(() => `bpmn-properties-${Math.random().toString(36).slice(2, 8)}`);
+  const [initError, setInitError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
 
   // 当前 XML 内容（模型态由 saveAndEmit 持续序列化刷新；重建 Modeler 时作为内容来源）
   const currentXmlRef = useRef<string | null>(null);
@@ -270,7 +273,15 @@ export default function BpmnModeler({
       };
     }
 
-    const modeler = new BpmnJs(config);
+    let modeler: BpmnJs;
+    try {
+      modeler = new BpmnJs(config);
+    } catch (error) {
+      console.error('[BpmnModeler] init failed', error);
+      setInitError(error instanceof Error ? `${error.message}\n${error.stack ?? ''}` : String(error));
+      return;
+    }
+    setInitError(null);
     modelerRef.current = modeler;
     // 创建 @orcheng/linting 的 Linter 实例（desktop modeler + cloud 规则）
     linterRef.current = new Linter({ modeler: 'desktop', type: 'cloud' });
@@ -323,7 +334,7 @@ export default function BpmnModeler({
     };
     // panelId 随组件实例稳定；saveAndEmit/resizeCanvas 内部均经 ref 读取实时状态
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, lang]);
+  }, [theme, lang, retryToken]);
 
   // 引擎连接器模版变化：热更新到内核（离线或拉取失败为空列表，同样覆盖清空）
   useEffect(() => {
@@ -491,8 +502,26 @@ export default function BpmnModeler({
 
   return (
     <div ref={containerRef} className="bpmn-modeler-container" style={{ display: hidden ? 'none' : undefined }}>
+      {initError && (
+        <Alert
+          type="error"
+          showIcon
+          message="BPMN 画布初始化失败"
+          description={
+            <pre style={{ margin: 0, maxHeight: 180, overflow: 'auto', whiteSpace: 'pre-wrap', fontSize: 12 }}>
+              {initError}
+            </pre>
+          }
+          action={
+            <Button size="small" danger onClick={() => setRetryToken((n) => n + 1)}>
+              重试
+            </Button>
+          }
+          style={{ margin: 16 }}
+        />
+      )}
       {/* 模型画布（v-show 语义：内核实例常驻，仅切可见性） */}
-      <div ref={canvasRef} className="bpmn-canvas" style={{ display: isModelView ? '' : 'none' }} />
+      <div ref={canvasRef} className="bpmn-canvas" style={{ display: isModelView && !initError ? '' : 'none' }} />
 
       {/* XML 编辑器视图 */}
       {viewMode === 'xml' && (

@@ -16,6 +16,7 @@
 
 import { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, Ref } from 'react';
+import { Alert, Button } from 'antd';
 
 import {
   DmnPropertiesPanelModule,
@@ -90,6 +91,8 @@ export default function DmnModeler({
 
   // 属性面板挂载 ID
   const [panelId] = useState(() => `dmn-properties-${Math.random().toString(36).slice(2, 8)}`);
+  const [initError, setInitError] = useState<string | null>(null);
+  const [retryToken, setRetryToken] = useState(0);
 
   // 当前 XML 内容（模型态由 saveAndEmit 持续序列化刷新；重建 Modeler 时作为内容来源）
   const currentXmlRef = useRef<string | null>(null);
@@ -206,7 +209,15 @@ export default function DmnModeler({
       };
     }
 
-    const modeler = new DmnJs(config);
+    let modeler: DmnJs;
+    try {
+      modeler = new DmnJs(config);
+    } catch (error) {
+      console.error('[DmnModeler] init failed', error);
+      setInitError(error instanceof Error ? `${error.message}\n${error.stack ?? ''}` : String(error));
+      return;
+    }
+    setInitError(null);
     modelerRef.current = modeler;
 
     // 命令栈变化 → 序列化上抛（DRD 与下钻视图编辑统一入口）
@@ -254,7 +265,7 @@ export default function DmnModeler({
     };
     // panelId 随组件实例稳定；saveAndEmit/resizeCanvas 内部均经 ref 读取实时状态
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [theme, lang]);
+  }, [theme, lang, retryToken]);
 
   // 视图模式切换
   const prevViewModeRef = useRef(viewMode);
@@ -387,8 +398,26 @@ export default function DmnModeler({
 
   return (
     <div ref={containerRef} className="dmn-modeler-container" style={{ display: hidden ? 'none' : undefined }}>
+      {initError && (
+        <Alert
+          type="error"
+          showIcon
+          message="DMN 画布初始化失败"
+          description={
+            <pre style={{ margin: 0, maxHeight: 180, overflow: 'auto', whiteSpace: 'pre-wrap', fontSize: 12 }}>
+              {initError}
+            </pre>
+          }
+          action={
+            <Button size="small" danger onClick={() => setRetryToken((n) => n + 1)}>
+              重试
+            </Button>
+          }
+          style={{ margin: 16 }}
+        />
+      )}
       {/* 模型画布（v-show 语义：内核实例常驻，仅切可见性） */}
-      <div ref={canvasRef} className="dmn-canvas" style={{ display: isModelView ? '' : 'none' }} />
+      <div ref={canvasRef} className="dmn-canvas" style={{ display: isModelView && !initError ? '' : 'none' }} />
 
       {/* XML 编辑器视图 */}
       {viewMode === 'xml' && (

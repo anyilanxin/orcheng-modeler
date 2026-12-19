@@ -24,6 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 
 import CssVarsBridge from '@/components/CssVarsBridge';
+import ErrorBoundary from '@/components/ErrorBoundary';
 import ModelerLayout from '@/layouts/ModelerLayout';
 import { useIsDark } from '@/stores/theme';
 import { buildTheme } from '@/theme';
@@ -82,16 +83,18 @@ export default function App() {
     <ConfigProvider locale={antdLocaleOf(i18n.language as AppLanguage)} theme={buildTheme(isDark)}>
       {/* 将 AntD 设计令牌同步到 :root 的 --app-* 变量，供自定义 chrome 复用 */}
       <CssVarsBridge />
-      <AntdApp>
-        <HashRouter>
-          <Routes>
-            <Route element={<ModelerLayout />}>
-              <Route index element={<HomeView />} />
-              <Route path="designer/:type" element={<DesignerView />} />
-            </Route>
-          </Routes>
-        </HashRouter>
-      </AntdApp>
+      <ErrorBoundary>
+        <AntdApp>
+          <HashRouter>
+            <Routes>
+              <Route element={<ModelerLayout />}>
+                <Route index element={<HomeView />} />
+                <Route path="designer/:type" element={<DesignerView />} />
+              </Route>
+            </Routes>
+          </HashRouter>
+        </AntdApp>
+      </ErrorBoundary>
     </ConfigProvider>
   );
 }

@@ -172,7 +172,7 @@ export default function DeployActions() {
     }
   }
 
-  async function handleDeployAndStart() {
+  async function handleStartProcess() {
     const values = await form.validateFields();
     const tabId = activeTab!.id;
     setStarting(true);
@@ -213,7 +213,7 @@ export default function DeployActions() {
           </Button>
         </Tooltip>
         {activeTab.type === 'bpmn' && (
-          <Tooltip title={offlineTip || t('deploy.deployAndStartTip')}>
+          <Tooltip title={offlineTip || t('deploy.startProcessTip')}>
             <Button
               size="small"
               type="primary"
@@ -222,7 +222,7 @@ export default function DeployActions() {
               disabled={!online}
               onClick={openStartModal}
             >
-              {t('deploy.deployAndStart')}
+              {t('deploy.startProcess')}
             </Button>
           </Tooltip>
         )}
@@ -257,9 +257,9 @@ export default function DeployActions() {
         title={t('deploy.startModalTitle')}
         open={startOpen}
         confirmLoading={starting}
-        onOk={() => void handleDeployAndStart()}
+        onOk={() => void handleStartProcess()}
         onCancel={() => setStartOpen(false)}
-        okText={t('deploy.deployAndStart')}
+        okText={t('deploy.startProcess')}
         cancelText={t('engine.cancel')}
         destroyOnHidden
       >

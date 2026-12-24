@@ -14,14 +14,16 @@
  * limitations under the License.
  */
 
-import { nextId } from './id';
+import { Ids } from 'ids';
+
+const ids = new Ids([36, 36, 1]);
 
 /**
  * 创建空的 DMN 决策表 XML（鲲鹏扩展命名空间）
  */
 export function createEmptyDmn(): string {
-  const definitionsId = nextId('Definitions_');
-  const decisionId = nextId('Decision_');
+  const definitionsId = ids.nextPrefixed('Definitions_');
+  const decisionId = ids.nextPrefixed('Decision_');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
              xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"

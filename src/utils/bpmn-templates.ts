@@ -14,14 +14,16 @@
  * limitations under the License.
  */
 
-import { nextId } from './id';
+import { Ids } from 'ids';
+
+const ids = new Ids([36, 36, 1]);
 
 /**
  * 创建空的 BPMN 流程 XML（鲲鹏扩展命名空间）
  */
 export function createEmptyBpmn(): string {
-  const definitionsId = nextId('Definitions_');
-  const processId = nextId('Process_');
+  const definitionsId = ids.nextPrefixed('Definitions_');
+  const processId = ids.nextPrefixed('Process_');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
                   xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"

@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<!--
+  Copyright © 2026 anyilanxin zxh (anyilanxin@aliyun.com)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<!-- .dmn 文件类型图标（2026-12-24 定稿）：沿用文档造型（纸张 + 右上折角 + 5 段渐变），文档、折角、投影与
+     中心决策表（#8b5cf6）均不动；取消左下角 Orcheng 徽标，改为给中心图形外套品牌开放方弧 O（#2563EB，
+     右上缺口 = 顺序流出口）。O 几何见 inner 仓 brand-identity 技能 01-logo-squircle-o.md；
+     O 以 0.6 倍文档宽居中（scale 2.5 / translate 270,275，文档中心 520,525），内芯沿用统一比例
+     translate(34.6 34.6) scale(5.45)（表格 18 单位宽比齿轮窄，放大补齐视觉重量）。
+     重新生成流程见 docs/filetype-icon-design.md -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="gDoc" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
@@ -10,10 +31,6 @@
     <linearGradient id="gFold" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f4edfb"/>
       <stop offset="1" stop-color="#c9b1de"/>
-    </linearGradient>
-    <linearGradient id="gApp" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#6366F1"/>
     </linearGradient>
   </defs>
 
@@ -27,25 +44,11 @@
   <!-- 折角（极淡渐变，无阴影线） -->
   <path d="M660 90 L860 290 L710 290 Q660 290 660 240 Z" fill="url(#gFold)" stroke="#e4d9f0" stroke-width="1.5"/>
 
-  <!-- 中心 DMN 表格（紫色） -->
-  <g transform="translate(342 342) scale(16)">
-    <path d="M5 2.996a2 2 0 00-2 2l-.006 14.012a2 2 0 002 2h14a2 2 0 002-1.999L21 4.997a2 2 0 00-2-2.001H5zM11 11l7.994.008v2.996L11 13.996V11zm0-5.996l7.994.01v3.99L11 8.994v-3.99zm-6 0l4 .01v3.99l-4-.01v-3.99zm3.977 8.992L4.994 14v-2.996L8.977 11v2.996zM4.994 16l3.983-.004V19l-3.983.004V16zM11 19.004v-3.012l7.994.008v3.008L11 19.004z" fill="#8b5cf6"/>
-  </g>
-
-  <!-- 左下角 Orcheng 徽标（与文档左下角重合，完全明亮） -->
-  <g opacity="1">
-    <rect x="180" y="760" width="200" height="200" rx="44" fill="#000" opacity="0.08" transform="translate(3 5)"/>
-    <rect x="180" y="760" width="200" height="200" rx="44" fill="url(#gApp)"/>
-    <g transform="translate(209.82 789.82) scale(0.7018)">
-      <g stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M150 19 C140 16 130 15 120 15 H80 C42 15 20 42 20 75 V125 C20 158 42 185 80 185 H120 C158 185 180 158 180 125 V45 C180 39 177 34 172 30" stroke="#FFFFFF" stroke-width="11"/>
-        <circle cx="100" cy="100" r="40" stroke="#FFFFFF" stroke-width="8"/>
-      </g>
-      <g fill="#FFFFFF">
-        <rect x="76" y="84" width="12" height="32" rx="2"/>
-        <rect x="94" y="72" width="12" height="56" rx="2"/>
-        <rect x="118" y="84" width="12" height="32" rx="2"/>
-      </g>
+  <!-- 中心 DMN 决策表 + 外圈开放方弧 O（原左下角徽标的品牌职责改由 O 承担） -->
+  <g transform="translate(270 275) scale(2.5)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path stroke="#2563EB" stroke-width="11" d="M150 19 C140 16 130 15 120 15 H80 C42 15 20 42 20 75 V125 C20 158 42 185 80 185 H120 C158 185 180 158 180 125 V45 C180 39 177 34 172 30"/>
+    <g transform="translate(34.6 34.6) scale(5.45)">
+      <path fill="#8b5cf6" d="M5 2.996a2 2 0 00-2 2l-.006 14.012a2 2 0 002 2h14a2 2 0 002-1.999L21 4.997a2 2 0 00-2-2.001H5zM11 11l7.994.008v2.996L11 13.996V11zm0-5.996l7.994.01v3.99L11 8.994v-3.99zm-6 0l4 .01v3.99l-4-.01v-3.99zm3.977 8.992L4.994 14v-2.996L8.977 11v2.996zM4.994 16l3.983-.004V19l-3.983.004V16zM11 19.004v-3.012l7.994.008v3.008L11 19.004z"/>
     </g>
   </g>
 </svg>

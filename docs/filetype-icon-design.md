@@ -2,58 +2,31 @@
 
 > 本文档记录 .bpmn / .dmn 文件类型图标的最终设计方案、设计参数和重新生成流程，方便下次修改时直接复用，无需重新摸索。
 
-## 最终效果
+## 最终效果（2026-12-24 定稿：文档 + O 环）
 
-Office 风格文件图标：白色文档造型（右上折角）+ 中心品牌色符号 + 左下角 Orcheng 徽标（品牌渐变 + 白色单形）。
+**沿用上一代 Office 文档造型不动**（纸张 + 右上折角 + 5 段渐变 + 投影），两处变化：
 
-```
-┌─────────────────────┐
-│                ▐▌   │  ← 右上折角（淡渐变）
-│                     │
-│      ╭───╮          │
-│      │⚙️ │  蓝齿轮    │  ← BPMN（#165DFF）/ DMN 用紫表格（#8b5cf6）
-│      ╰───╯          │
-│                     │
-│ ┌────┐              │  ← 左下角 Orcheng 徽标
-│ │ O⟋ │              │     品牌渐变 #2563EB→#6366F1 + 白色单形
-│ └────┘              │     与文档左下角顶点重合，opacity 1.0
-└─────────────────────┘
-```
+1. **中心类型符号外套品牌开放方弧 O**（右上缺口 = 顺序流出口）——品牌由 O 环承担
+2. **取消左下角 Orcheng 徽标**
+
+类型符号与颜色均不变（BPMN 齿轮 `#165DFF` / DMN 决策表 `#8b5cf6`）。设计比选过程（A 纯徽记 / B 渐变瓷砖 / C 文档+O环）存档于仓内 `原型/文件图标-方弧O融合.html`。
 
 ## 设计参数（viewBox 0 0 1024 1024）
 
-### 文档主体
+### 文档造型（与上一代完全一致）
 
-- 路径：`M180 90 L660 90 L860 290 L860 930 Q860 960 830 960 L210 960 Q180 960 180 930 Z`
-- 左上角 (180,90)，右下角圆弧顶点 (180,960)，折角斜线从 (660,90)→(860,290)
-- **背景渐变**（顶亮底深，3D 感）：
-  - BPMN: `#ffffff`(0%) → `#f5f9ff`(15%) → `#e0eafa`(50%) → `#c4d6f0`(85%) → `#a8c0e8`(100%)
-  - DMN: `#ffffff`(0%) → `#faf6ff`(15%) → `#ece0f8`(50%) → `#d0bdec`(85%) → `#b89ee0`(100%)
-- **无描边、无径向高光、无边缘亮线/暗线**（纯靠 5 段垂直渐变模拟凸起弧面 3D 感）
-- 柔和投影：`#000` opacity 0.08，偏移 (6,10)
+- 文档路径：`M180 90 L660 90 L860 290 L860 930 Q860 960 830 960 L210 960 Q180 960 180 930 Z`，柔和投影 `#000` opacity 0.08 偏移 (6,10)
+- 背景渐变（顶亮底深 5 段）：BPMN `#ffffff→#f5f9ff→#e0eafa→#c4d6f0→#a8c0e8`；DMN `#ffffff→#faf6ff→#ece0f8→#d0bdec→#b89ee0`
+- 折角：`M660 90 L860 290 L710 290 Q660 290 660 240 Z`，对角渐变 BPMN `#eef4fc→#aebbdb` / DMN `#f4edfb→#c9b1de`，1.5px 描边 `#dce6f3` / `#e4d9f0`
 
-### 右上折角（3D 但柔和）
+### 中心：O 环 + 类型符号（嵌套组合组）
 
-- 路径：`M660 90 L860 290 L710 290 Q660 290 660 240 Z`
-- **折角渐变**（对角，浅→深）：
-  - BPMN: `#eef4fc` → `#aebbdb`
-  - DMN: `#f4edfb` → `#c9b1de`
-- 边框：1.5px，BPMN `#dce6f3` / DMN `#e4d9f0`
-- ⚠️ **无内侧阴影线**（之前加过阴影线效果太重，已移除）
-
-### 中心符号
-
-- BPMN 齿轮：`transform="translate(312 322) scale(16.5)"`，fill `#165DFF`
-- DMN 表格：`transform="translate(342 342) scale(16)"`，fill `#8b5cf6`
-
-### 左下角 Orcheng 徽标
-
-- 圆角矩形：`x=180 y=760 width=200 height=200 rx=44`
-- **与文档左下角顶点 (180,960) 完全重合**（徽标左下角 = 文档左下角）
-- **整体 opacity=1.0**（完全明亮）
-- 品牌渐变：`#2563EB`（左下）→ `#6366F1`（右上），徽标矩形对角线方向（objectBoundingBox 默认坐标系，等效旧版的 (180,960)→(380,760)）
-- 白色 Orcheng 单形（方弧 O + 事件圆 + 并行三竖线；规格与再生成见 inner 仓 brand-identity 技能）：`transform="translate(209.82 789.82) scale(0.7018)"`——单形 O 外缘宽 171 × 0.7018 ≈ 120 = 徽标边长 × 0.6，居中
-- 阴影：rect 偏移 (3,5)，opacity 0.08
+- `<g transform="translate(270 275) scale(2.5)">`——O 以 0.6 倍文档宽居中于文档中心 (520,525)：O 含描边外缘宽 171 × 2.5 ≈ 427，translate = 中心 − 100×scale
+- **方弧 O 外圈**：路径见 inner 仓 brand-identity 技能 `01-logo-squircle-o.md`，stroke `#2563EB`、宽 11（随组缩放渲染为 27.5），round cap/join，右上缺口朝向折角
+- **内芯**（嵌套在 O 组内，沿用 200 视图的统一比例）：
+  - BPMN 齿轮：`transform="translate(43.6 43.6) scale(4.7)"`，fill `#165DFF`
+  - DMN 决策表：`transform="translate(34.6 34.6) scale(5.45)"`，fill `#8b5cf6`（表格 18 单位宽比齿轮 21 单位窄，放大补齐视觉重量）
+- 方弧 O 的"事件圆 + 并行三竖线"在文件图标中让位给类型符号，单形几何本身未动
 
 ## 文件清单
 
@@ -76,46 +49,51 @@ Office 风格文件图标：白色文档造型（右上折角）+ 中心品牌�
 
 ### 2. 渲染所有尺寸 PNG + icns
 
-> `@resvg/resvg-js` 与 `png-to-ico` **不在本仓 package.json**（图标再生成是低频操作，不为它引入依赖）：临时取用 `npx -y -p @resvg/resvg-js -p png-to-ico node …`，或从 npx 缓存目录 require（macOS 在 `~/.npm/_npx/<hash>/node_modules/`）。
+> 本机用 `rsvg-convert`（/usr/local/bin，homebrew librsvg）光栅化；`@resvg/resvg-js` 与 `png-to-ico` **不在本仓 package.json**（图标再生成是低频操作，不为它引入依赖）。
 
 ```bash
 cd src-tauri/icons/filetype
-
-# 用 Node + resvg-js 批量渲染（快，推荐）
-node -e "
-const fs=require('fs'),path=require('path');
-const {Resvg}=require('@resvg/resvg-js');
-const DIR='.';
-function render(svg,size){return new Resvg(svg,{fitTo:{mode:'width',value:size}}).render().asPng();}
-for(const t of ['bpmn','dmn']){
-  const svg=fs.readFileSync(t+'.svg','utf-8');
-  const isDir=t+'.iconset';
-  fs.rmSync(isDir,{recursive:true,force:true});fs.mkdirSync(isDir,{recursive:true});
-  for(const s of [16,32,128,256,512]){
-    fs.writeFileSync(isDir+'/icon_'+s+'x'+s+'.png',render(svg,s));
-    fs.writeFileSync(isDir+'/icon_'+s+'x'+s+'@2x.png',render(svg,s*2));
-  }
-  for(const s of [16,22,24,32,48,64,128,256,512]){fs.writeFileSync(t+'-'+s+'.png',render(svg,s));}
-  fs.writeFileSync(t+'-1024.png',render(svg,1024));
-}
-"
-iconutil -c icns bpmn.iconset
-iconutil -c icns dmn.iconset
+for t in bpmn dmn; do
+  for s in 16 22 24 32 48 64 128 256 512 1024; do rsvg-convert -w $s -h $s "$t.svg" -o "$t-$s.png"; done
+  rm -rf "$t.iconset" && mkdir "$t.iconset"
+  rsvg-convert -w 16 -h 16 "$t.svg" -o "$t.iconset/icon_16x16.png"
+  rsvg-convert -w 32 -h 32 "$t.svg" -o "$t.iconset/icon_16x16@2x.png"
+  rsvg-convert -w 32 -h 32 "$t.svg" -o "$t.iconset/icon_32x32.png"
+  rsvg-convert -w 64 -h 64 "$t.svg" -o "$t.iconset/icon_32x32@2x.png"
+  rsvg-convert -w 128 -h 128 "$t.svg" -o "$t.iconset/icon_128x128.png"
+  rsvg-convert -w 256 -h 256 "$t.svg" -o "$t.iconset/icon_128x128@2x.png"
+  rsvg-convert -w 256 -h 256 "$t.svg" -o "$t.iconset/icon_256x256.png"
+  rsvg-convert -w 512 -h 512 "$t.svg" -o "$t.iconset/icon_256x256@2x.png"
+  rsvg-convert -w 512 -h 512 "$t.svg" -o "$t.iconset/icon_512x512.png"
+  rsvg-convert -w 1024 -h 1024 "$t.svg" -o "$t.iconset/icon_512x512@2x.png"
+  iconutil -c icns "$t.iconset" -o "$t.icns"
+done
 ```
 
 ### 3. 生成 ICO（Windows）
 
+ICO 是简单容器格式（6 字节头 + 16 字节/图的目录 + PNG 数据块），Node 标准库即可打包、无需 png-to-ico：
+
 ```bash
-node -e "
-const fs=require('fs');
-const pngToIco=require('png-to-ico').default;
-(async()=>{
-  for(const t of ['bpmn','dmn']){
-    const buf=await pngToIco([16,32,48,256].map(s=>fs.readFileSync(t+'-'+s+'.png')));
-    fs.writeFileSync(t+'.ico',buf);
-  }
-})();
-"
+node -e '
+const fs=require("fs");
+function packIco(pngs){
+  const header=Buffer.alloc(6);
+  header.writeUInt16LE(0,0);header.writeUInt16LE(1,2);header.writeUInt16LE(pngs.length,4);
+  const dir=Buffer.alloc(16*pngs.length);let offset=6+16*pngs.length;const blobs=[];
+  pngs.forEach((p,i)=>{
+    const o=i*16,s=p.size;
+    dir.writeUInt8(s>=256?0:s,o);dir.writeUInt8(s>=256?0:s,o+1);
+    dir.writeUInt8(0,o+2);dir.writeUInt8(0,o+3);
+    dir.writeUInt16LE(1,o+4);dir.writeUInt16LE(32,o+6);
+    dir.writeUInt32LE(p.buf.length,o+8);dir.writeUInt32LE(offset,o+12);
+    offset+=p.buf.length;blobs.push(p.buf);
+  });
+  return Buffer.concat([header,dir,...blobs]);
+}
+for(const t of ["bpmn","dmn"]){
+  fs.writeFileSync(t+".ico",packIco([16,32,48,256].map(s=>({size:s,buf:fs.readFileSync(t+"-"+s+".png")}))));
+}'
 ```
 
 ### 4. 重新 build dmg（正式发布）
@@ -124,7 +102,7 @@ const pngToIco=require('png-to-ico').default;
 pnpm tauri build
 ```
 
-新 icns 会自动打包进 `.app/Contents/Resources/`。
+新 icns 会自动打包进 `.app/Contents/Resources/`（tauri.conf.json 的 resources 映射 `icons/filetype/*.icns`）。
 
 ### 5. 即时验证（不 rebuild，注入到已安装 app）
 
@@ -137,17 +115,15 @@ killall Finder Dock
 
 ## 配色速查
 
-| 元素             | BPMN                      | DMN             |
-| ---------------- | ------------------------- | --------------- |
-| 中心符号         | `#165DFF`（品牌蓝）       | `#8b5cf6`（紫） |
-| 文档底色（最深） | `#a8c0e8`                 | `#b89ee0`       |
-| 折角深色         | `#aebbdb`                 | `#c9b1de`       |
-| App 徽标渐变     | `#2563EB→#6366F1` + 白色单形 | 同左            |
+| 元素 | 值 |
+| --- | --- |
+| 方弧 O 外圈 | `#2563EB`（品牌浅色版主蓝） |
+| BPMN 齿轮内芯 | `#165DFF`（现行类型蓝，不变） |
+| DMN 决策表内芯 | `#8b5cf6`（现行类型紫，不变） |
+| 文档底色（最深）/折角深色 | BPMN `#a8c0e8` / `#aebbdb`；DMN `#b89ee0` / `#c9b1de` |
 
 ## 设计历史要点
 
-- 折角阴影线效果（内侧 path + opacity）实测太重，已移除，只保留淡渐变
-- App 徽标 opacity 经过多次调试：0.58 太灰蒙蒙 → 0.66 偏淡 → 0.80 饱和不抢眼 → **1.0 完全明亮**（最终采用，紫粉渐变饱和鲜明）
-- App 徽标必须与文档左下角顶点重合（左下角对齐），不能悬空在内侧
-- **边缘立体感**：曾尝试硬边框、模糊亮线/暗线、feGaussianBlur 滤镜——都不理想（太硬或 resvg 不支持）。最终方案是**纯 5 段垂直渐变**（顶白→底深，大跨度柔和过渡），无任何描边/高光层，靠渐变本身的明暗跨度模拟凸起弧面 3D 感
-- **2026-12-15 徽标换代**：左下角徽标由 anyilanxin 紫粉渐变 K 换成 Orcheng 品牌单形（品牌渐变 `#2563EB→#6366F1` + 白色方弧 O 单形），文档主体与中心符号不动；旧版设计原件存档于 inner 仓 brand-identity 技能 `legacy/modeler-icon-2026-12/`
+- **2026-12-24 整体换代（现行）**：Office 文档风（纸张 + 折角 + 中心彩符 + 左下角徽标）→ 文档造型不动，中心符号外套开放方弧 O、取消左下角徽标。用户定稿方向（原话大意）："以前的不动，把左下角的角标换成中间图形添加外圈开放的 O"。迭代过程：先做了与应用图标同族的渐变瓷砖（用户否决：文件预览图标不能与应用 logo 撞形），再做透明底纯 O 徽记（用户否决：不要透明、要保留文档），最终落 C 方案；内芯换色/白芯变体也被否决（"颜色不要换了"）。设计比选全程存档于仓内 `原型/文件图标-方弧O融合.html`。上一代文档风 SVG 原件在 git 历史（本次换代提交的父版本）；更早的 anyilanxin K 徽标版存档于 inner 仓 brand-identity 技能 `legacy/modeler-icon-2026-12/`
+- **2026-12-15 徽标换代（已随本次换代终止）**：左下角徽标由 anyilanxin 紫粉渐变 K 换成 Orcheng 品牌单形；该形态随 2026-12-24 换代一并取消（品牌改由 O 外圈承担）
+- 旧文档风技术要点（留档备用）：折角阴影线实测太重已移除；徽标 opacity 0.58→1.0 调试史；边缘立体感最终用纯 5 段垂直渐变模拟（resvg 不支持 feGaussianBlur）

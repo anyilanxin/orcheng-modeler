@@ -22,7 +22,7 @@
 ### 中心：O 环 + 类型符号（嵌套组合组）
 
 - `<g transform="translate(270 275) scale(2.5)">`——O 以 0.6 倍文档宽居中于文档中心 (520,525)：O 含描边外缘宽 171 × 2.5 ≈ 427，translate = 中心 − 100×scale
-- **方弧 O 外圈**：路径见 inner 仓 brand-identity 技能 `01-logo-squircle-o.md`，stroke `#2563EB`、宽 11（随组缩放渲染为 27.5），round cap/join，右上缺口朝向折角
+- **方弧 O 外圈**：路径见 inner 仓 brand-identity 技能 `01-logo-squircle-o.md`，宽 11（随组缩放渲染为 27.5），round cap/join，右上缺口朝向折角；**外圈颜色随类型色**——BPMN `#2563EB`（品牌蓝）/ DMN `#8b5cf6`（与决策表同紫，2026-12-24 用户裁决：DMN 外圈不应用品牌蓝）
 - **内芯**（嵌套在 O 组内，沿用 200 视图的统一比例）：
   - BPMN 齿轮：`transform="translate(43.6 43.6) scale(4.7)"`，fill `#165DFF`
   - DMN 决策表：`transform="translate(34.6 34.6) scale(5.45)"`，fill `#8b5cf6`（表格 18 单位宽比齿轮 21 单位窄，放大补齐视觉重量）
@@ -117,7 +117,7 @@ killall Finder Dock
 
 | 元素 | 值 |
 | --- | --- |
-| 方弧 O 外圈 | `#2563EB`（品牌浅色版主蓝） |
+| 方弧 O 外圈 | BPMN `#2563EB`（品牌蓝）/ DMN `#8b5cf6`（随类型紫，与芯同色） |
 | BPMN 齿轮内芯 | `#165DFF`（现行类型蓝，不变） |
 | DMN 决策表内芯 | `#8b5cf6`（现行类型紫，不变） |
 | 文档底色（最深）/折角深色 | BPMN `#a8c0e8` / `#aebbdb`；DMN `#b89ee0` / `#c9b1de` |

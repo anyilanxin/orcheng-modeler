@@ -35,17 +35,17 @@ importers:
         specifier: 2026.12.3
         version: 2026.12.3
       '@orcheng/bpmn-js':
-        specifier: 2026.12.4
-        version: 2026.12.4
+        specifier: 2026.12.6
+        version: 2026.12.6
       '@orcheng/bpmn-js-behaviors':
         specifier: 2026.12.3
         version: 2026.12.3
       '@orcheng/bpmn-js-element-templates':
         specifier: 2026.12.3
-        version: 2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)(preact@11.0.1)
+        version: 2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)(preact@11.0.1)
       '@orcheng/bpmn-js-properties-panel':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.6)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
       '@orcheng/bpmn-js-toolbar':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -60,10 +60,10 @@ importers:
         version: 2026.12.3
       '@orcheng/element-template-chooser':
         specifier: 2026.12.4
-        version: 2026.12.4(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)
+        version: 2026.12.4(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)
       '@orcheng/element-template-icon-renderer':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)
       '@orcheng/linting':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -751,8 +751,8 @@ packages:
   '@orcheng/bpmn-js@2026.12.3':
     resolution: {integrity: sha512-SvHUgdTYrJ5Sg5I2IT/boXXlrpnf2Fnk7Bbf8OIjhctpCajXkXFytVdNATynpGfKb8tObQDKTSe66ImX/xX9rQ==}
 
-  '@orcheng/bpmn-js@2026.12.4':
-    resolution: {integrity: sha512-NcJi6RALFEd+/Zr3pIQMYrnPDpEi2I/MM1N6i4SaHoW77CgNe3LobeeMR2exrJJj1rCrC1Ws4BGM4yOwo05oCQ==}
+  '@orcheng/bpmn-js@2026.12.6':
+    resolution: {integrity: sha512-iBvpV7zLg5KUMaY/FDeIVAsLA9x42MRAXu0fwty/7y7p60boMUPqbo8HvHQX0x23teqDLMkHx6KNKc/s7iabBA==}
 
   '@orcheng/bpmnlint-plugin-orcheng-compat@2026.12.3':
     resolution: {integrity: sha512-DYHbIKnfciYvxHMqW2wy5hVG7+2asYCjxX5UjoPCXGbpi/09muUaKNDc9ZFZJN1uVe4JDENdkwfzIp+mWGkBcA==}
@@ -5330,9 +5330,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/bpmn-js-element-templates@2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)(preact@11.0.1)':
+  '@orcheng/bpmn-js-element-templates@2026.12.3(patch_hash=c63f52bb4fbbacf8ce5e8851b20758b03a7d3340efebf0ece5313837fdc24a73)(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)(preact@11.0.1)':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.4
+      '@orcheng/bpmn-js': 2026.12.6
       '@orcheng/element-templates-validator': 2026.12.3(patch_hash=f2694675bcc24af7515536e795df67c171667b4f9af2b054ea7eaa6c2f32b83f)
       '@orcheng/extract-process-variables': 2026.12.3
       bpmn-moddle: 10.3.1
@@ -5349,9 +5349,9 @@ snapshots:
     transitivePeerDependencies:
       - preact
 
-  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.6)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.4
+      '@orcheng/bpmn-js': 2026.12.6
       '@orcheng/extract-process-variables': 2026.12.3
       '@orcheng/properties-panel': 2026.12.3
       array-move: 4.0.0
@@ -5381,7 +5381,7 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/bpmn-js@2026.12.4':
+  '@orcheng/bpmn-js@2026.12.6':
     dependencies:
       '@orcheng/kernel-shared': 2026.12.3
       '@orcheng/orcheng-bpmn-moddle': 2026.12.3
@@ -5446,14 +5446,14 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/element-template-chooser@2026.12.4(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)':
+  '@orcheng/element-template-chooser@2026.12.4(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.4
+      '@orcheng/bpmn-js': 2026.12.6
       diagram-js: 15.28.1
 
-  '@orcheng/element-template-icon-renderer@2026.12.3(@orcheng/bpmn-js@2026.12.4)(diagram-js@15.28.1)':
+  '@orcheng/element-template-icon-renderer@2026.12.3(@orcheng/bpmn-js@2026.12.6)(diagram-js@15.28.1)':
     dependencies:
-      '@orcheng/bpmn-js': 2026.12.4
+      '@orcheng/bpmn-js': 2026.12.6
       diagram-js: 15.28.1
       inherits-browser: 0.1.0
       tiny-svg: 4.1.4

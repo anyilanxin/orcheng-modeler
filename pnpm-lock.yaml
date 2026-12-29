@@ -32,8 +32,8 @@ importers:
         specifier: ^6.43.12
         version: 6.43.15
       '@orcheng/bpm-i18n':
-        specifier: 2026.12.3
-        version: 2026.12.3
+        specifier: 2026.12.4
+        version: 2026.12.4
       '@orcheng/bpmn-js':
         specifier: 2026.12.11
         version: 2026.12.11
@@ -50,14 +50,14 @@ importers:
         specifier: 2026.12.3
         version: 2026.12.3
       '@orcheng/dmn-js':
-        specifier: 2026.12.3
-        version: 2026.12.3
+        specifier: 2026.12.4
+        version: 2026.12.4
       '@orcheng/dmn-js-properties-panel':
-        specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/dmn-js@2026.12.3)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
+        specifier: 2026.12.4
+        version: 2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
       '@orcheng/dmn-js-toolbar':
-        specifier: 2026.12.3
-        version: 2026.12.3
+        specifier: 2026.12.4
+        version: 2026.12.4
       '@orcheng/element-template-chooser':
         specifier: 2026.12.4
         version: 2026.12.4(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)
@@ -726,8 +726,8 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
-  '@orcheng/bpm-i18n@2026.12.3':
-    resolution: {integrity: sha512-oS7V8Mv4ukO657+x9lf4eIN6oAIL4iKAddq8ia0JUnuO1sgOou43DeZlYvsCIVijHsciESiqcqxFVWaOYHN/yg==}
+  '@orcheng/bpm-i18n@2026.12.4':
+    resolution: {integrity: sha512-F+ncEldcuFodOnizcw5+4Pol7sj9cJjh/zdTijDZ961rGZVaJW7G7An7Hw4Ut9PCgZFAuxcngalS+C6tqq7zDg==}
 
   '@orcheng/bpmn-js-behaviors@2026.12.3':
     resolution: {integrity: sha512-sFVJYq/eKCxiYAW4ntn2PZuR+JmKxY5jrKoMwiiK2D/oX66PsvOQXCJOlqbTUUNcNUrmxrmKUL40zMY0heyKEA==}
@@ -760,18 +760,18 @@ packages:
     peerDependencies:
       bpmnlint: '>= 11.6.0'
 
-  '@orcheng/dmn-js-properties-panel@2026.12.3':
-    resolution: {integrity: sha512-sVK4JaTaoR+U4rLvljgSdGWohFjUKyC2Yf/9mcJI78NdJOdC8wUzccC9eQQGE1iQObL1NeK2Rn2MXK8gaqwoLA==}
+  '@orcheng/dmn-js-properties-panel@2026.12.4':
+    resolution: {integrity: sha512-TitMHBXWtYE2fHkGmmpUuK3Is1gDPAV0RwlgJOsnr8YQMn1toAW6WPohOVAyI2TLMMPcfCtP3G78Fflj7+lEKQ==}
     peerDependencies:
       '@orcheng/dmn-js': '*'
       '@orcheng/properties-panel': '*'
       diagram-js: '*'
 
-  '@orcheng/dmn-js-toolbar@2026.12.3':
-    resolution: {integrity: sha512-MIkRZL0xKhEl44YQS3OR5yA4kfBgWL4ae1hiG4fKvW8NrGhG//p5PJbx+IOC+IvQXaiZiB4pmXH//aeYRgnUeQ==}
+  '@orcheng/dmn-js-toolbar@2026.12.4':
+    resolution: {integrity: sha512-WI/QvqEGwVuH+/9dk+OeRd+LvXqkqwq17PKN/FbANt/ngBedF8agYvumDgCujWr2tEUK6UC7GSrypi3lf/ntCg==}
 
-  '@orcheng/dmn-js@2026.12.3':
-    resolution: {integrity: sha512-7LJ3yrMcareLsKjJQBNERaI+RIfJSjwROjUMyCgJzVWO97WwQqaGeQ8WLL75DnTf5mcHpqoa7O8vwX4PCR4yjA==}
+  '@orcheng/dmn-js@2026.12.4':
+    resolution: {integrity: sha512-y+CE4t95jSN8UzhOn83eXzYW9g05l9iOGqLB81ZJJUIpH98jsCWEyUTLqj0NxTgumq+RHkCpmGcva30HYagp2g==}
 
   '@orcheng/element-template-chooser@2026.12.4':
     resolution: {integrity: sha512-OCJWJa9EBEvqkIgFYETGu+HOMRIIK4CAgKMNNb+WhBGhgPVi16CXWxWaUK+NeMYWSZYWrzOpP2wiOkKVoGzjFw==}
@@ -825,8 +825,8 @@ packages:
   '@orcheng/orcheng-bpmn-moddle@2026.12.3':
     resolution: {integrity: sha512-MNtnpVFic4IdvDWPIlaR6y5s5IPNZa04zwehAoPKvEakRDdYSzNk6NzQNWsSP62F6ThBK4kh85xm5KLshQrAgA==}
 
-  '@orcheng/orcheng-dmn-moddle@2026.12.3':
-    resolution: {integrity: sha512-2loBJjngZAMuyFnlPeNkeAdJdDHnxdM5d0B2+cPhMiTz5dnEiuilR7ioKvdkygjqV0Hte7rj0ZfGtwUSHrmg6A==}
+  '@orcheng/orcheng-dmn-moddle@2026.12.4':
+    resolution: {integrity: sha512-KgsW2JptN08clyNXba07XW7UiPU7aio8QEqRzL/g7efJNtExeWt0J+Jp5Sneh6RTqvow9VoxVuw5YU6BlKm+mw==}
 
   '@orcheng/properties-panel@2026.12.3':
     resolution: {integrity: sha512-T+ssS/XnWyYfqqjRrwa/vGs8N98qnGs+Ki+tFHAvOzfNoQLkyWkuD4dkFLNwDgAylYAYqiR5mZfBUoMBr+BPQQ==}
@@ -5319,7 +5319,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
-  '@orcheng/bpm-i18n@2026.12.3': {}
+  '@orcheng/bpm-i18n@2026.12.4': {}
 
   '@orcheng/bpmn-js-behaviors@2026.12.3':
     dependencies:
@@ -5412,22 +5412,20 @@ snapshots:
       min-dash: 5.1.0
       semver-compare: 1.0.0
 
-  '@orcheng/dmn-js-properties-panel@2026.12.3(@orcheng/dmn-js@2026.12.3)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+  '@orcheng/dmn-js-properties-panel@2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
     dependencies:
-      '@orcheng/dmn-js': 2026.12.3
+      '@orcheng/dmn-js': 2026.12.4
       '@orcheng/properties-panel': 2026.12.3
       diagram-js: 15.28.1
       min-dash: 5.1.0
       min-dom: 5.3.0
 
-  '@orcheng/dmn-js-toolbar@2026.12.3': {}
+  '@orcheng/dmn-js-toolbar@2026.12.4': {}
 
-  '@orcheng/dmn-js@2026.12.3':
+  '@orcheng/dmn-js@2026.12.4':
     dependencies:
       '@orcheng/kernel-shared': 2026.12.3
-      '@orcheng/orcheng-bpmn-moddle': 2026.12.3
-      '@orcheng/orcheng-dmn-moddle': 2026.12.3
-      bpmn-moddle: 10.3.1
+      '@orcheng/orcheng-dmn-moddle': 2026.12.4
       diagram-js: 15.28.1
       diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
       didi: 11.0.1
@@ -5532,7 +5530,7 @@ snapshots:
 
   '@orcheng/orcheng-bpmn-moddle@2026.12.3': {}
 
-  '@orcheng/orcheng-dmn-moddle@2026.12.3': {}
+  '@orcheng/orcheng-dmn-moddle@2026.12.4': {}
 
   '@orcheng/properties-panel@2026.12.3':
     dependencies:

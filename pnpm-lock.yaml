@@ -34,10 +34,10 @@ importers:
         version: 2026.12.3
       '@orcheng/bpmn-js-element-templates':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)(preact@11.0.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)(preact@11.0.1)
       '@orcheng/bpmn-js-properties-panel':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.30.1)
       '@orcheng/bpmn-js-toolbar':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -46,16 +46,16 @@ importers:
         version: 2026.12.4
       '@orcheng/dmn-js-properties-panel':
         specifier: 2026.12.4
-        version: 2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)
+        version: 2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.30.1)
       '@orcheng/dmn-js-toolbar':
         specifier: 2026.12.4
         version: 2026.12.4
       '@orcheng/element-template-chooser':
         specifier: 2026.12.4
-        version: 2026.12.4(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)
+        version: 2026.12.4(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)
       '@orcheng/element-template-icon-renderer':
         specifier: 2026.12.3
-        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)
+        version: 2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)
       '@orcheng/linting':
         specifier: 2026.12.3
         version: 2026.12.3
@@ -99,8 +99,8 @@ importers:
         specifier: ^0.7.2
         version: 0.7.2(bpmn-js@18.31.0)
       diagram-js:
-        specifier: ^15.26.0
-        version: 15.28.1
+        specifier: ^15.30.1
+        version: 15.30.1
       diagram-js-grid:
         specifier: ^2.1.0
         version: 2.1.0
@@ -2327,11 +2327,15 @@ packages:
   diagram-js-minimap@5.6.0:
     resolution: {integrity: sha512-PY/MmgqCvi78r5jreUaUuHz5I+fgFAnN/ldJqjHcKTILpqg0qVhuzbQaOGEjWcreuObxD/9zk1+fjtTzhOA77w==}
 
-  diagram-js@15.28.1:
-    resolution: {integrity: sha512-R90PKnpRL9prdiYxc9ndtqkxnn1dIZacWgq0cpz4ABse1AwhrXexD8sRUZkNdxj9Adz4k04DUee/J6l/uTVDfw==}
+  diagram-js@15.30.1:
+    resolution: {integrity: sha512-RPye9d6JYiNABqqRe4fFGVwy/tFIYrfRu/PeVrjx6dlkDj8gsGwuUS7y9KwLEg9hWp0zYXAA1Jz5KNX0dzCdzA==}
 
   didi@11.0.1:
     resolution: {integrity: sha512-eEBvv5SHBhoCyDX/kOR8UozNfqEkjEXjNCTsE2vWWoxoJ5QC8KXYRTE78mrpdpvXNtSEriLhbgQdD0OkHvLFWQ==}
+    engines: {node: '>= 20.12'}
+
+  didi@12.0.0:
+    resolution: {integrity: sha512-zn4AVarmnjgEHyBb3j5yc3KSMPkfkoj+D6nt8qisyvxG/NkmQuHsgQB54Wdc4tITUkJRqU1EvGuNe8RuHWIh6g==}
     engines: {node: '>= 20.12'}
 
   diff@8.0.4:
@@ -5093,13 +5097,13 @@ snapshots:
   '@orcheng/bpmn-js-behaviors@2026.12.3':
     dependencies:
       '@orcheng/bpmn-js': 2026.12.3
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       ids: 3.0.2
       min-dash: 5.1.0
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/bpmn-js-element-templates@2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)(preact@11.0.1)':
+  '@orcheng/bpmn-js-element-templates@2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)(preact@11.0.1)':
     dependencies:
       '@orcheng/bpmn-js': 2026.12.11
       '@orcheng/element-templates-validator': 2026.12.3
@@ -5107,7 +5111,7 @@ snapshots:
       bpmn-moddle: 10.3.1
       bpmnlint: 11.15.0
       classnames: 2.5.1
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       ids: 3.0.2
       min-dash: 5.1.0
       min-dom: 5.3.0
@@ -5118,13 +5122,13 @@ snapshots:
     transitivePeerDependencies:
       - preact
 
-  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.11)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+  '@orcheng/bpmn-js-properties-panel@2026.12.3(@orcheng/bpmn-js@2026.12.11)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.30.1)':
     dependencies:
       '@orcheng/bpmn-js': 2026.12.11
       '@orcheng/extract-process-variables': 2026.12.3
       '@orcheng/properties-panel': 2026.12.3
       array-move: 4.0.0
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       ids: 3.0.2
       min-dash: 5.1.0
       min-dom: 5.3.0
@@ -5136,8 +5140,8 @@ snapshots:
       '@orcheng/kernel-shared': 2026.12.3
       '@orcheng/orcheng-bpmn-moddle': 2026.12.3
       bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      diagram-js: 15.30.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.30.1)
       didi: 11.0.1
       htm: 3.1.1
       ids: 3.0.2
@@ -5155,8 +5159,8 @@ snapshots:
       '@orcheng/kernel-shared': 2026.12.3
       '@orcheng/orcheng-bpmn-moddle': 2026.12.3
       bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      diagram-js: 15.30.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.30.1)
       didi: 11.0.1
       htm: 3.1.1
       ids: 3.0.2
@@ -5181,11 +5185,11 @@ snapshots:
       min-dash: 5.1.0
       semver-compare: 1.0.0
 
-  '@orcheng/dmn-js-properties-panel@2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.28.1)':
+  '@orcheng/dmn-js-properties-panel@2026.12.4(@orcheng/dmn-js@2026.12.4)(@orcheng/properties-panel@2026.12.3)(diagram-js@15.30.1)':
     dependencies:
       '@orcheng/dmn-js': 2026.12.4
       '@orcheng/properties-panel': 2026.12.3
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       min-dash: 5.1.0
       min-dom: 5.3.0
 
@@ -5195,8 +5199,8 @@ snapshots:
     dependencies:
       '@orcheng/kernel-shared': 2026.12.3
       '@orcheng/orcheng-dmn-moddle': 2026.12.4
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      diagram-js: 15.30.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.30.1)
       didi: 11.0.1
       dmn-moddle: 12.2.1
       htm: 3.1.1
@@ -5208,20 +5212,20 @@ snapshots:
       min-dom: 5.3.0
       moddle: 8.2.1
       moddle-xml: 12.3.2(moddle@8.2.1)
-      table-js: 9.4.0(diagram-js@15.28.1)(inferno@5.6.3)
+      table-js: 9.4.0(diagram-js@15.30.1)(inferno@5.6.3)
       tiny-svg: 4.1.4
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@orcheng/element-template-chooser@2026.12.4(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)':
+  '@orcheng/element-template-chooser@2026.12.4(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)':
     dependencies:
       '@orcheng/bpmn-js': 2026.12.11
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
 
-  '@orcheng/element-template-icon-renderer@2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.28.1)':
+  '@orcheng/element-template-icon-renderer@2026.12.3(@orcheng/bpmn-js@2026.12.11)(diagram-js@15.30.1)':
     dependencies:
       '@orcheng/bpmn-js': 2026.12.11
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       inherits-browser: 0.1.0
       tiny-svg: 4.1.4
 
@@ -6465,8 +6469,8 @@ snapshots:
   bpmn-js@18.31.0:
     dependencies:
       bpmn-moddle: 10.3.1
-      diagram-js: 15.28.1
-      diagram-js-direct-editing: 3.6.0(diagram-js@15.28.1)
+      diagram-js: 15.30.1
+      diagram-js-direct-editing: 3.6.0(diagram-js@15.30.1)
       ids: 3.0.2
       inherits-browser: 0.1.0
       min-dash: 5.1.0
@@ -6893,9 +6897,9 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  diagram-js-direct-editing@3.6.0(diagram-js@15.28.1):
+  diagram-js-direct-editing@3.6.0(diagram-js@15.30.1):
     dependencies:
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       min-dash: 5.1.0
       min-dom: 5.3.0
 
@@ -6911,11 +6915,11 @@ snapshots:
       min-dom: 5.3.0
       tiny-svg: 4.1.4
 
-  diagram-js@15.28.1:
+  diagram-js@15.30.1:
     dependencies:
       '@bpmn-io/diagram-js-ui': 0.2.4
       clsx: 2.1.1
-      didi: 11.0.1
+      didi: 12.0.0
       inherits-browser: 0.1.0
       min-dash: 5.1.0
       min-dom: 5.3.0
@@ -6926,6 +6930,8 @@ snapshots:
       - preact-render-to-string
 
   didi@11.0.1: {}
+
+  didi@12.0.0: {}
 
   diff@8.0.4: {}
 
@@ -9026,9 +9032,9 @@ snapshots:
 
   tabbable@6.5.2: {}
 
-  table-js@9.4.0(diagram-js@15.28.1)(inferno@5.6.3):
+  table-js@9.4.0(diagram-js@15.30.1)(inferno@5.6.3):
     dependencies:
-      diagram-js: 15.28.1
+      diagram-js: 15.30.1
       didi: 11.0.1
       inferno: 5.6.3
       min-dash: 5.1.0

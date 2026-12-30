@@ -40,3 +40,10 @@ declare module '@orcheng/bpmn-js-element-templates';
 declare module 'bpmn-js-color-picker/colors';
 declare module 'diagram-js-grid';
 declare module 'diagram-js-minimap';
+
+// TypeScript 6 默认启用 noUncheckedSideEffectImports，补充纯样式子路径副作用导入声明
+declare module '@orcheng/element-template-chooser/styles';
+declare module '@orcheng/bpmn-js/styles';
+declare module '@orcheng/bpmn-js-toolbar/styles';
+declare module '@orcheng/dmn-js/styles';
+declare module '@orcheng/dmn-js-toolbar/styles';

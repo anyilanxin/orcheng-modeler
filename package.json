@@ -46,7 +46,7 @@
     "@tauri-apps/plugin-shell": "^2.6.0",
     "@tauri-apps/plugin-store": "^2.4.5",
     "@tauri-apps/plugin-window-state": "^2.5.1",
-    "antd": "^6.7.2",
+    "antd": "^6.7.5",
     "bpmn-js-color-picker": "^0.7.2",
     "diagram-js": "^15.26.0",
     "diagram-js-grid": "^2.1.0",
